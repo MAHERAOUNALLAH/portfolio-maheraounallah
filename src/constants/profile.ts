@@ -15,6 +15,19 @@ export const isPlaceholder = (value: string) =>
 /** Préfixe les fichiers de public/ avec la base Vite (fonctionne aussi en sous-dossier). */
 const publicFile = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
+/**
+ * Brouillons : en local (`npm run dev`) tout s'affiche, placeholders compris, pour voir
+ * ce qu'il reste à remplir. Sur le site publié (`npm run build`), une carte incomplète
+ * (texte "[À COMPLÉTER…]" ou fichier absent de public/) est masquée, et une section
+ * vide disparaît avec son lien dans le menu.
+ */
+export const SHOW_DRAFTS = import.meta.env.DEV;
+
+const publicFiles = new Set(__PUBLIC_FILES__);
+/** true si le fichier existe dans public/docs ou public/photos. */
+export const publicFileExists = (url: string) =>
+  publicFiles.has(url.slice(import.meta.env.BASE_URL.length));
+
 /* ------------------------------------------------------------------ */
 /* Identité                                                            */
 /* ------------------------------------------------------------------ */
@@ -35,14 +48,23 @@ export const profile = {
     "Computer Science student at ISITCOM (University of Sousse) — AI, computer vision, React & Three.js.",
 };
 
-/** Vidéo de l'avatar 3D du Hero (fichiers dans public/videos/). */
-export const avatarVideo = {
-  webm: publicFile("videos/avatar-loop.webm"),
-  mp4: publicFile("videos/avatar-loop.mp4"),
-  poster: publicFile("videos/avatar-poster.webp"),
-  label: `Avatar 3D de ${profile.firstName}`,
-  width: 568,
-  height: 590,
+/**
+ * Avatar 3D du Hero : la vidéo "turntable" (un tour complet) découpée en images
+ * détourées, rangées dans des planches (sprite sheets) dans public/avatar/.
+ * Générées par scripts/build-avatar-360.py — relancer le script si la vidéo change.
+ */
+export const avatar360 = {
+  sheets: [0, 1, 2, 3].map((i) => publicFile(`avatar/sheet-${i}.webp`)),
+  poster: publicFile("avatar/poster.webp"),
+  /** nombre total d'images pour 360° */
+  frames: 100,
+  /** images par planche, en colonnes × lignes */
+  cols: 5,
+  rows: 5,
+  /** taille d'une image en px */
+  frameWidth: 467,
+  frameHeight: 455,
+  label: `3D avatar of ${profile.firstName} — drag to rotate`,
 };
 
 /* ------------------------------------------------------------------ */
@@ -81,7 +103,7 @@ export type TDocument = {
   downloadName: string;
 };
 
-export const documents: TDocument[] = [
+const documents: TDocument[] = [
   {
     id: "cv-europass-fr",
     title: "Europass CV",
@@ -142,7 +164,7 @@ export type TProof = {
   toValidate: boolean;
 };
 
-export const proofs: TProof[] = [
+const proofs: TProof[] = [
   {
     id: "enfance",
     stage: "Childhood",
@@ -201,3 +223,16 @@ export const proofs: TProof[] = [
     toValidate: true,
   },
 ];
+
+const isProofReady = (p: TProof) =>
+  !isPlaceholder(p.skill) &&
+  !isPlaceholder(p.fact) &&
+  publicFileExists(p.photo);
+
+/** Cartes "Au-delà du code" affichées (toutes en local, seulement les complètes en ligne). */
+export const visibleProofs = SHOW_DRAFTS ? proofs : proofs.filter(isProofReady);
+
+/** Documents affichés (tous en local, seulement ceux présents dans public/docs en ligne). */
+export const visibleDocuments = SHOW_DRAFTS
+  ? documents
+  : documents.filter((d) => publicFileExists(d.url));

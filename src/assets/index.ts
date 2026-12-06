@@ -19,16 +19,16 @@ import reactjs from "./tech/reactjs.png";
 import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
-import threejs from "./tech/threejs.svg";
-import python from "./tech/python.svg";
-import java from "./tech/java.svg";
-import opencv from "./tech/opencv.svg";
-import postgresql from "./tech/postgresql.svg";
-import nextjs from "./tech/nextjs.svg";
-import fastapi from "./tech/fastapi.svg";
-import pytorch from "./tech/pytorch.svg";
-import flask from "./tech/flask.svg";
-import blender from "./tech/blender.svg";
+import threejs from "./tech/threejs.png";
+import python from "./tech/python.png";
+import java from "./tech/java.png";
+import opencv from "./tech/opencv.png";
+import postgresql from "./tech/postgresql.png";
+import nextjs from "./tech/nextjs.png";
+import fastapi from "./tech/fastapi.png";
+import pytorch from "./tech/pytorch.png";
+import flask from "./tech/flask.png";
+import blender from "./tech/blender.png";
 
 
 export {

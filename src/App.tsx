@@ -14,6 +14,7 @@ import {
 } from "./components";
 import { useEffect } from "react";
 import { config } from "./constants/config";
+import { sectionVisible } from "./constants";
 
 const App = () => {
   useEffect(() => {
@@ -33,8 +34,8 @@ const App = () => {
         <Experience />
         <Tech />
         <Works />
-        <Beyond />
-        <Documents />
+        {sectionVisible.beyond && <Beyond />}
+        {sectionVisible.documents && <Documents />}
         {/* <Feedbacks /> — hidden until real testimonials are added in src/constants/index.ts */}
         <div className="relative z-0">
           <Contact />

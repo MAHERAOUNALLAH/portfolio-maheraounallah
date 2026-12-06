@@ -218,14 +218,27 @@
   transform: rotateY(180deg);
 }
 
-/* Avatar vidéo du Hero : jamais plus de 590 px (résolution native).
-   Mobile : ~70 % de l'écran. Ordinateur : limité aussi par la hauteur
-   de l'écran pour ne pas déborder sur l'indicateur de défilement. */
+/* Avatar 3D du Hero. Ordinateur : limité aussi par la hauteur de l'écran
+   pour ne pas déborder sur l'indicateur de défilement (ratio largeur/hauteur ≈ 0.95). */
 .hero-avatar {
-  width: min(70vw, 590px);
+  width: min(86vw, 400px);
 }
 @media (min-width: 768px) {
   .hero-avatar {
-    width: min(30vw, 460px, calc((100vh - 280px) * 0.963));
+    width: min(40vw, 470px, calc((100vh - 240px) * 0.95));
   }
+}
+
+/* léger flottement de l'avatar */
+@keyframes avatar-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.avatar-float {
+  animation: avatar-float 6s ease-in-out infinite;
 }

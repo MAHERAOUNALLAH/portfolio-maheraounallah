@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { SectionWrapper } from "../../hoc";
 import { fadeIn } from "../../utils/motion";
 import { config } from "../../constants/config";
-import { documents, TDocument } from "../../constants/profile";
+import { visibleDocuments, TDocument } from "../../constants/profile";
 import { useFileAvailable } from "../../utils/useFileAvailable";
 import { Header } from "../atoms/Header";
 import { InternshipCard } from "../atoms/InternshipCard";
@@ -123,12 +123,15 @@ const Documents = () => {
       </motion.p>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {documents.map((doc, index) => (
+        {visibleDocuments.map((doc, index) => (
           <DocumentCard key={doc.id} doc={doc} index={index} />
         ))}
       </div>
 
-      <motion.div variants={fadeIn("up", "spring", 0.3, 0.75)} className="mt-12">
+      <motion.div
+        variants={fadeIn("up", "spring", 0.3, 0.75)}
+        className="mt-12"
+      >
         <InternshipCard heading="Featured in my résumés — internship 2025" />
       </motion.div>
     </>

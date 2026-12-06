@@ -13,7 +13,7 @@ const Loader = () => {
             marginTop: 40,
           }}
         >
-          {progress.toFixed(2)}
+          {Math.round(progress)}%
         </p>
       </span>
     </Html>

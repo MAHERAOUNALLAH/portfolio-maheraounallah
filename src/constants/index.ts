@@ -30,7 +30,12 @@ import {
   blender,
 } from "../assets";
 
-import { profile, dotcomInternship } from "./profile";
+import {
+  profile,
+  dotcomInternship,
+  visibleProofs,
+  visibleDocuments,
+} from "./profile";
 
 export const GITHUB_URL = profile.githubUrl;
 
@@ -39,7 +44,13 @@ const repoPreview = (repo: string) =>
   `https://opengraph.githubassets.com/1/MAHERAOUNALLAH/${repo}`;
 const repoLink = (repo: string) => `${GITHUB_URL}/${repo}`;
 
-export const navLinks: TNavLink[] = [
+/** Sections that only appear once they have content (see SHOW_DRAFTS in profile.ts). */
+export const sectionVisible = {
+  beyond: visibleProofs.length > 0,
+  documents: visibleDocuments.length > 0,
+};
+
+const allNavLinks: TNavLink[] = [
   {
     id: "about",
     title: "About",
@@ -65,6 +76,10 @@ export const navLinks: TNavLink[] = [
     title: "Contact",
   },
 ];
+
+export const navLinks = allNavLinks.filter(
+  (link) => sectionVisible[link.id as keyof typeof sectionVisible] !== false
+);
 
 const services: TService[] = [
   {
@@ -213,8 +228,7 @@ const projects: TProject[] = [
   },
   {
     name: "The History of Tunisia",
-    description:
-      `Interactive website on Tunisia's history and culture with 3D elements, built during my internship at ${dotcomInternship.company}.`,
+    description: `Interactive website on Tunisia's history and culture with 3D elements, built during my internship at ${dotcomInternship.company}.`,
     tags: [
       { name: "threejs", color: "blue-text-gradient" },
       { name: "javascript", color: "green-text-gradient" },

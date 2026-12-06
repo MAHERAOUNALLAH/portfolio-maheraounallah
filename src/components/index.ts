@@ -1,7 +1,7 @@
 // @ts-nocheck
 import {
   EarthCanvas,
-  BallCanvas,
+  TechBallsCanvas,
   ComputersCanvas,
   StarsCanvas,
 } from "./canvas";
@@ -30,7 +30,7 @@ export {
   Beyond,
   CanvasLoader,
   EarthCanvas,
-  BallCanvas,
+  TechBallsCanvas,
   ComputersCanvas,
   StarsCanvas,
 };

@@ -64,7 +64,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="h-9 w-9 object-contain" />
+          <img src={logo} alt="" className="h-9 w-9 object-contain" />
           <p className="flex cursor-pointer text-[18px] font-bold text-white ">
             {config.html.title}
           </p>
@@ -82,19 +82,34 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <a href={GITHUB_URL} target="_blank" rel="noreferrer" title="GitHub">
-              <img src={github} alt="GitHub" className="h-7 w-7 object-contain" />
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              title="GitHub"
+            >
+              <img
+                src={github}
+                alt="GitHub"
+                className="h-7 w-7 object-contain"
+              />
             </a>
           </li>
         </ul>
 
         <div className="flex flex-1 items-center justify-end md:hidden">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="h-[28px] w-[28px] object-contain"
+          <button
+            type="button"
+            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
-          />
+          >
+            <img
+              src={toggle ? close : menu}
+              alt=""
+              className="h-[28px] w-[28px] object-contain"
+            />
+          </button>
 
           <div
             className={`${

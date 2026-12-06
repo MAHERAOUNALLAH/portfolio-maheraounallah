@@ -17,11 +17,20 @@ const emailjsConfig = {
   templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
   accessToken: import.meta.env.VITE_EMAILJS_ACCESS_TOKEN,
 };
+/** Without the EmailJS keys (.env / hosting settings), the form opens the visitor's mail app instead. */
+const emailjsReady = Boolean(
+  emailjsConfig.serviceId &&
+    emailjsConfig.templateId &&
+    emailjsConfig.accessToken
+);
+
+type TStatus = { kind: "idle" | "success" | "error"; text: string };
 
 const Contact = () => {
   const formRef = useRef<React.LegacyRef<HTMLFormElement> | undefined>();
   const [form, setForm] = useState(INITIAL_STATE);
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<TStatus>({ kind: "idle", text: "" });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
@@ -34,7 +43,18 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement> | undefined) => {
     if (e === undefined) return;
     e.preventDefault();
+
+    if (!emailjsReady) {
+      const subject = encodeURIComponent(`Portfolio contact — ${form.name}`);
+      const body = encodeURIComponent(
+        `${form.message}\n\n${form.name} — ${form.email}`
+      );
+      window.location.href = `mailto:${config.html.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     setLoading(true);
+    setStatus({ kind: "idle", text: "" });
 
     emailjs
       .send(
@@ -52,15 +72,19 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
+          setStatus({
+            kind: "success",
+            text: "Thank you! I will get back to you as soon as possible.",
+          });
           setForm(INITIAL_STATE);
         },
         (error) => {
           setLoading(false);
-
-          console.log(error);
-          alert("Something went wrong.");
+          console.error(error);
+          setStatus({
+            kind: "error",
+            text: `Something went wrong. You can also write to me at ${config.html.email}.`,
+          });
         }
       );
   };
@@ -95,6 +119,7 @@ const Contact = () => {
                   value={form[`${input}`]}
                   onChange={handleChange}
                   placeholder={placeholder}
+                  required
                   className="bg-tertiary placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none"
                   {...(input === "message" && { rows: 7 })}
                 />
@@ -103,10 +128,19 @@ const Contact = () => {
           })}
           <button
             type="submit"
-            className="bg-tertiary shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none"
+            disabled={loading}
+            className="bg-tertiary shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none hover:bg-[#1d1836] focus-visible:ring-2 focus-visible:ring-[#915EFF] disabled:opacity-60"
           >
             {loading ? "Sending..." : "Send"}
           </button>
+          <p
+            role="status"
+            className={`-mt-4 text-[14px] ${
+              status.kind === "error" ? "text-red-300" : "text-[#dfd9ff]"
+            }`}
+          >
+            {status.text}
+          </p>
         </form>
       </motion.div>
 

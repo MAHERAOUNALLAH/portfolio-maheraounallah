@@ -36,6 +36,7 @@ type TConfig = {
   sections: {
     about: Required<TSection>;
     experience: TSection;
+    tech: TSection;
     feedbacks: TSection;
     works: Required<TSection>;
     beyond: Required<TSection>;
@@ -85,6 +86,10 @@ export const config: TConfig = {
     experience: {
       p: "What I have done so far",
       h2: "Experience & Education.",
+    },
+    tech: {
+      p: "What I work with",
+      h2: "Tech stack.",
     },
     feedbacks: {
       p: "What others say",

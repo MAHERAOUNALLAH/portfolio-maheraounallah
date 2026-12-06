@@ -4,7 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { SectionWrapper } from "../../hoc";
 import { fadeIn } from "../../utils/motion";
 import { config } from "../../constants/config";
-import { proofs, todo, TProof } from "../../constants/profile";
+import {
+  visibleProofs,
+  todo,
+  TProof,
+  SHOW_DRAFTS,
+} from "../../constants/profile";
 import { Header } from "../atoms/Header";
 import { SmartText } from "../atoms/SmartText";
 
@@ -16,7 +21,9 @@ const ProofPhoto: React.FC<{ proof: TProof }> = ({ proof }) => {
     return (
       <div className="bg-black-100 flex h-full w-full items-center justify-center p-4 text-center">
         <SmartText
-          text={todo(`photo ${proof.photo.replace(/^.*?photos\//, "public/photos/")}`)}
+          text={todo(
+            `photo ${proof.photo.replace(/^.*?photos\//, "public/photos/")}`
+          )}
           className="text-[13px]"
         />
       </div>
@@ -37,11 +44,13 @@ const ProofPhoto: React.FC<{ proof: TProof }> = ({ proof }) => {
   );
 };
 
-const ValidateBadge = () => (
-  <span className="rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black">
-    À valider
-  </span>
-);
+/** Note interne : visible uniquement en local (npm run dev), jamais sur le site publié. */
+const ValidateBadge = () =>
+  SHOW_DRAFTS ? (
+    <span className="rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black">
+      À valider
+    </span>
+  ) : null;
 
 const ProofCard: React.FC<{ proof: TProof; index: number }> = ({
   proof,
@@ -68,7 +77,9 @@ const ProofCard: React.FC<{ proof: TProof; index: number }> = ({
         type="button"
         onClick={() => setFlipped((f) => !f)}
         aria-pressed={flipped}
-        aria-label={`${proof.stage} — ${flipped ? "show photo" : "show the proof"}`}
+        aria-label={`${proof.stage} — ${
+          flipped ? "show photo" : "show the proof"
+        }`}
         className="perspective block h-[440px] w-full rounded-[20px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
       >
         <motion.div
@@ -156,7 +167,7 @@ const Beyond = () => {
       </motion.p>
 
       <ol className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {proofs.map((proof, index) => (
+        {visibleProofs.map((proof, index) => (
           <ProofCard key={proof.id} proof={proof} index={index} />
         ))}
       </ol>
