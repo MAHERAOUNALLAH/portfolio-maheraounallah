@@ -1,20 +1,126 @@
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { config } from "../../constants/config";
 import AvatarTurntable from "../atoms/AvatarTurntable";
+import { ComputersCanvas } from "../canvas";
+import { useInView } from "../../utils/useInView";
+
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+const useIsDesktop = () => {
+  const [isDesktop, setIsDesktop] = useState(
+    () => window.matchMedia(DESKTOP_QUERY).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return isDesktop;
+};
+
+/** true once the page has finished loading and the browser is idle. */
+const usePageIdle = () => {
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let cancel = () => {};
+    const schedule = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        const id = window.requestIdleCallback(() => setIdle(true), {
+          timeout: 1500,
+        });
+        cancel = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(() => setIdle(true), 200);
+        cancel = () => window.clearTimeout(id);
+      }
+    };
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+    return () => {
+      window.removeEventListener("load", schedule);
+      cancel();
+    };
+  }, []);
+  return idle;
+};
 
 /**
- * Mobile (< md): text, then the 3D avatar, then the scroll hint.
- * Desktop (≥ md): text on the left, 3D avatar on the right.
+ * The 3D desktop PC in its own block (never behind the text or the avatar).
+ * Desktop: drag to spin it horizontally. Mobile: no touch controls, so the page scrolls.
+ * It turns slowly on its own in both cases.
+ */
+const PcStage: React.FC<{
+  show: boolean;
+  draggable: boolean;
+  className: string;
+}> = ({ show, draggable, className }) => {
+  const [dragged, setDragged] = useState(false);
+
+  return (
+    <div className={`relative ${className}`}>
+      <div
+        aria-hidden="true"
+        onPointerDown={draggable ? () => setDragged(true) : undefined}
+        className={`h-full w-full ${
+          draggable
+            ? "pointer-events-auto cursor-grab active:cursor-grabbing"
+            : "pointer-events-none"
+        }`}
+      >
+        {show && <ComputersCanvas draggable={draggable} />}
+      </div>
+
+      {/* hint, like the avatar's: hidden after the first drag */}
+      {draggable && (
+        <p
+          aria-hidden="true"
+          className={`text-secondary pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap text-[13px] transition-opacity duration-700 ${
+            show && !dragged ? "opacity-80" : "opacity-0"
+          }`}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+          </svg>
+          Drag to rotate
+        </p>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Mobile (< md): text, the 3D avatar, the 3D PC (≈300 px block), then the scroll hint.
+ * Desktop (≥ md): text with the 3D PC under it on the left, 3D avatar on the right.
  *
- * (The desktop PC model of the template was removed from here: two 3D objects
- * fought for attention, and it weighed ~10 MB. To bring it back, render
- * <ComputersCanvas /> from "../canvas" in this section.)
+ * The PC model weighs ~10 MB: its canvas is only mounted once the Hero is on screen and
+ * the page has finished loading, so the text and the avatar show up first.
+ * Only one PC canvas exists at a time (desktop OR mobile slot).
  */
 const Hero = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isDesktop = useIsDesktop();
+  const inView = useInView(sectionRef);
+  const pageIdle = usePageIdle();
+  const showPc = inView && pageIdle;
+
   return (
-    <section className="relative mx-auto w-full md:h-screen md:min-h-[640px]">
+    <section
+      ref={sectionRef}
+      className="relative mx-auto w-full md:h-screen md:min-h-[640px]"
+    >
       <div
         className={`relative z-10 mx-auto flex h-full max-w-7xl flex-col items-center gap-10 pt-[120px] ${styles.paddingX} md:flex-row md:justify-between md:gap-8 md:pb-16 md:pt-[80px]`}
       >
@@ -24,7 +130,7 @@ const Hero = () => {
             <div className="violet-gradient h-40 w-1 sm:h-80" />
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className={`${styles.heroHeadText} text-white`}>
               Hi, I'm <span className="text-[#915EFF]">{config.hero.name}</span>
             </h1>
@@ -35,10 +141,27 @@ const Hero = () => {
             <p className="text-secondary mt-4 max-w-xl text-[14px] sm:text-[17px] sm:leading-[28px]">
               {config.hero.intro}
             </p>
+
+            {/* PC under the text, beside the violet line */}
+            {isDesktop && (
+              <PcStage
+                show={showPc}
+                draggable
+                className="mt-6 h-[clamp(220px,calc(100vh-560px),340px)] w-full"
+              />
+            )}
           </div>
         </div>
 
         <AvatarTurntable className="hero-avatar shrink-0" />
+
+        {!isDesktop && (
+          <PcStage
+            show={showPc}
+            draggable={false}
+            className="h-[300px] w-full"
+          />
+        )}
       </div>
 
       <div className="relative z-10 flex w-full items-center justify-center pb-10 pt-14 md:absolute md:bottom-8 md:pb-0 md:pt-0">
