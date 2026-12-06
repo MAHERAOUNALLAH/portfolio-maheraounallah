@@ -1,0 +1,6 @@
+Déposer ici :
+- cv-europass-fr.pdf
+- cv-europass-en.pdf
+- cv-classique.pdf
+- cv-video.mp4 (optionnel, affiché "Coming soon" tant qu'absent)
+- lettre-motivation.pdf (optionnel, idem)

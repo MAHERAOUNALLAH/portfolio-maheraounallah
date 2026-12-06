@@ -1,0 +1,2 @@
+Déposer ici (puis lancer : python scripts/optimize-photos.py) :
+enfance.jpg, ferme.jpg, mer.jpg, batterie.jpg, hackathon.jpg, pitch.jpg
