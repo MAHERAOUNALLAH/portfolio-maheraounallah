@@ -97,11 +97,7 @@ export const buildKnowledge = (): string => {
     "# Certifications",
     visibleCertifications
       .map((c) =>
-        [
-          `- ${en(c.title)}`,
-          c.issuer && `issued by ${c.issuer}`,
-          en(c.date),
-        ]
+        [`- ${en(c.title)}`, c.issuer && `issued by ${c.issuer}`, en(c.date)]
           .filter(Boolean)
           .join(", ")
       )
@@ -127,7 +123,10 @@ export const buildKnowledge = (): string => {
         block(
           `## ${en(i.label)}`,
           en(i.intro),
-          line("Photos on the site", i.photos.map((p) => en(p.caption)).join("; "))
+          line(
+            "Photos on the site",
+            i.photos.map((p) => en(p.caption)).join("; ")
+          )
         )
       )
       .join("\n\n"),
@@ -136,7 +135,9 @@ export const buildKnowledge = (): string => {
     visibleDocuments
       .map(
         (d) =>
-          `- ${en(d.title)}${d.lang ? ` (${d.lang})` : ""}: ${en(d.description)}`
+          `- ${en(d.title)}${d.lang ? ` (${d.lang})` : ""}: ${en(
+            d.description
+          )}`
       )
       .join("\n"),
 

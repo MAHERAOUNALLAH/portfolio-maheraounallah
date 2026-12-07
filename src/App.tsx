@@ -18,6 +18,7 @@ import {
 import { useEffect } from "react";
 import { config } from "./constants/config";
 import { sectionVisible } from "./constants";
+import ChatLauncher from "./components/chat/ChatLauncher";
 
 const App = () => {
   useEffect(() => {
@@ -47,6 +48,8 @@ const App = () => {
           <Contact />
           <StarsCanvas />
         </div>
+        {/* AI assistant: its own chunk, loaded after the page (see ChatLauncher) */}
+        <ChatLauncher />
       </div>
     </BrowserRouter>
   );

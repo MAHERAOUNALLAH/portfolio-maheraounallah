@@ -47,7 +47,11 @@ const knowledge = buildKnowledge();
 const ids = sectionIds();
 
 // Never let a placeholder or contact detail slip into the bot's knowledge.
-const forbidden = [/\[À COMPLÉTER/, /@[a-z0-9-]+\.[a-z]{2,}/i, /\+?\d[\d .-]{7,}\d/];
+const forbidden = [
+  /\[À COMPLÉTER/,
+  /@[a-z0-9-]+\.[a-z]{2,}/i,
+  /\+?\d[\d .-]{7,}\d/,
+];
 for (const re of forbidden) {
   const hit = knowledge.match(re);
   if (hit) throw new Error(`Chat knowledge contains forbidden text: ${hit[0]}`);

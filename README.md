@@ -10,17 +10,18 @@ Personal portfolio of **Maher Aounallah**, Computer Science student at ISITCOM (
 - Interactive 3D tech-stack balls, rotating Earth and star field (React Three Fiber).
 - Experience timeline, certifications, projects linked to their GitHub repositories, activities (hackathons), 3D creative work, downloadable documents and a video CV.
 - Contact form (EmailJS, or the visitor's mail app when EmailJS is not configured).
+- **AI assistant**: a chat button that answers visitors' questions about me, only from the site's own data (see [AI assistant](#ai-assistant)).
 - Responsive, and respects the system "reduce motion" setting.
 
 ## Tech stack
 
-React 18 · TypeScript · Vite · Tailwind CSS · Three.js / React Three Fiber / Drei · Framer Motion · EmailJS
+React 18 · TypeScript · Vite · Tailwind CSS · Three.js / React Three Fiber / Drei · Framer Motion · EmailJS · Vercel serverless function + OpenRouter (AI assistant)
 
 ## Run it locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173 (the AI assistant works here too, see below)
 npm run build    # production build in dist/
 npm run preview  # serve the production build
 ```
@@ -61,6 +62,36 @@ python scripts/build-avatar-360.py scripts/source/avatar-loop.mp4 --front 15
 ## Contact form (optional)
 
 Copy `.env.example` to `.env` and fill in your [EmailJS](https://www.emailjs.com/) keys. On Vercel or Netlify, add the same variables in the project settings. Without them, the form opens the visitor's mail app.
+
+## AI assistant
+
+The chat button (bottom right) answers questions about my studies, internships, projects, skills, activities and interests.
+
+- **The page** (`src/components/chat/`) loads the widget only after the page has finished loading, and sends the questions to `/api/chat`.
+- **The serverless function** (`api/chat.ts`) calls the model through [OpenRouter](https://openrouter.ai/) with the key stored on the server. It accepts POST only, from the site's own domain and localhost; allows 20 messages per 10 minutes per visitor; refuses messages over 500 characters; sends only the last 8 messages; and caps answers at 400 tokens.
+- **What it knows** is built from `src/constants/` by `scripts/build-chat-knowledge.mjs` into `api/_knowledge.ts`, on every `npm run dev` and `npm run build`. Edit the site and the assistant follows. Commit `api/_knowledge.ts` with your content changes. Only what the published site shows goes in (no e-mail address, phone number, address or date of birth).
+
+### The API key: never in the code
+
+The key is read from the **server** environment variable `LLM_API_KEY`. It must **never** start with `VITE_` (Vite copies `VITE_` variables into the public page) and must never be written in a file under `src/`, `api/` or in `.env.example`.
+
+**Locally**, create `.env.local` at the root of the project (it is ignored by git):
+
+```bash
+LLM_API_KEY=your-openrouter-key
+LLM_MODEL=                     # optional, default: google/gemini-2.5-flash-lite
+```
+
+Then either:
+
+- `npm run dev` (or `npm run build && npm run preview`): Vite serves `api/chat.ts` at `/api/chat` itself, nothing else to install; or
+- `npx vercel dev`: runs the site and the function exactly as Vercel does (needs a free Vercel account; the first run links the folder to a Vercel project). If it does not pick up the key from `.env.local`, add the key in the Vercel settings (below) and run `npx vercel env pull .env.local`.
+
+**On Vercel**: Project → Settings → Environment Variables → add `LLM_API_KEY` (and optionally `LLM_MODEL`) for Production and Preview, then redeploy. Vercel detects `api/chat.ts` on its own. A custom domain works out of the box; to allow another domain as well, add `ALLOWED_ORIGINS=https://example.com` (comma-separated).
+
+> GitHub Pages cannot run the function (static hosting only): the assistant needs Vercel (or another host with serverless functions).
+
+To change the model, set `LLM_MODEL` to any [OpenRouter model id](https://openrouter.ai/models). Cheap and fast ones work best.
 
 ## Credits
 

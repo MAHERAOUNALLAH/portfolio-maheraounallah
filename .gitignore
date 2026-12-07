@@ -26,8 +26,13 @@ dist-ssr
 # git
 .git
 
-# env
+# env (secrets: LLM_API_KEY lives in .env.local, never committed)
 .env
+.env.local
+.env.*.local
+
+# Vercel CLI (npx vercel dev / link)
+.vercel
 
 
 # python
