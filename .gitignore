@@ -37,3 +37,20 @@ dist-ssr
 
 # python
 __pycache__
+.env*
+!.env.example
+
+# Private files: kept on this computer only, never committed (removed from git history).
+# Anchored with "/" so the copies the site publishes under public/ are not affected.
+/Aounallah_Maher__CV.pdf
+/CV_Maher_Aounallah_FR_complet.pdf
+/cv-Final-EN (2).pdf
+/Lettre de motivation - Golden Horizon - Maher Aounallah.docx
+/video-web.mp4
+/images-sources/
+/avatar-loop.mp4
+/Edit joueur en rouge - Y QUE FE.mp4
+/genai-medfilm.mp4
+/1796556909042.jpeg
+/1796556909117.jpeg
+/1796556909601.jpeg

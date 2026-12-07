@@ -1,0 +1,23 @@
+# What `vercel deploy` uploads from this folder: only what the build needs.
+# Everything else stays on this computer (original CVs, images-sources/, videos at the
+# root, .env.local with the API key...). Allowlist: ignore all, then let through.
+/*
+!/api
+!/public
+!/src
+!/scripts
+!/index.html
+!/package.json
+!/package-lock.json
+!/vite.config.js
+!/tsconfig.json
+!/tsconfig.node.json
+!/tailwind.config.cjs
+!/postcss.config.cjs
+!/vercel.json
+
+# inside the allowed folders
+/scripts/*
+!/scripts/build-chat-knowledge.mjs
+/public/**/LISEZMOI.txt
+.env*
