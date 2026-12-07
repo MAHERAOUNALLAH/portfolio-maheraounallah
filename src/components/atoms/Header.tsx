@@ -3,26 +3,26 @@ import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { textVariant } from "../../utils/motion";
+import { Text, useLang } from "../../i18n/lang";
 
 interface IHeader {
   useMotion: boolean;
-  p: string;
-  h2: string;
+  p: Text;
+  h2: Text;
 }
 
 export const Header: React.FC<IHeader> = ({ useMotion, p, h2 }) => {
-  const Content = () => (
+  const { t } = useLang();
+  const content = (
     <>
-      <p className={styles.sectionSubText}>{p}</p>
-      <h2 className={styles.sectionHeadText}>{h2}</h2>
+      <p className={styles.sectionSubText}>{t(p)}</p>
+      <h2 className={styles.sectionHeadText}>{t(h2)}</h2>
     </>
   );
 
   return useMotion === true ? (
-    <motion.div variants={textVariant()}>
-      <Content />
-    </motion.div>
+    <motion.div variants={textVariant()}>{content}</motion.div>
   ) : (
-    <Content />
+    content
   );
 };

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
 import { avatar360 } from "../../constants/profile";
+import { ui, useLang } from "../../i18n/lang";
 
 /**
  * 3D avatar of the hero.
@@ -42,6 +43,7 @@ const AvatarTurntable: React.FC<{ className?: string }> = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
+  const { t } = useLang();
   const [ready, setReady] = useState(false);
   const [touched, setTouched] = useState(false);
 
@@ -277,7 +279,7 @@ const AvatarTurntable: React.FC<{ className?: string }> = ({
       {/* the avatar itself (drag zone) */}
       <div
         role="img"
-        aria-label={avatar360.label}
+        aria-label={t(avatar360.label)}
         tabIndex={0}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -323,7 +325,7 @@ const AvatarTurntable: React.FC<{ className?: string }> = ({
         >
           <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
         </svg>
-        Drag to rotate
+        {t(ui.dragToRotate)}
       </p>
     </div>
   );

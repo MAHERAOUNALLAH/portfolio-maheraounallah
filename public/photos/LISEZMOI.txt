@@ -1,2 +1,19 @@
-Déposer ici (puis lancer : python scripts/optimize-photos.py) :
-enfance.jpg, ferme.jpg, mer.jpg, batterie.jpg, hackathon.jpg, pitch.jpg
+Photos du site, format 3:2 (paysage), visages bien visibles.
+Déposer ici puis lancer : python scripts/optimize-photos.py
+
+Centres d'intérêt (section "Interests") :
+  enfance.jpg, ferme.jpg   -> onglet Agriculture
+  voyage.jpg               -> onglet Travel
+  gaming-desk.jpg, gaming-setup.jpg, study-desk.jpg
+                           -> onglet Gaming & setup (photos verticales :
+                              portrait: true dans profile.ts)
+  piano.jpg, drums.jpg     -> onglet Music (verticales)
+  photography/             -> onglet Photography (tes photos)
+Activités (section "Activities") :
+  hackathon.jpg, pitch.jpg -> Hackathon AGEOS
+  kali-laptop.jpg          -> Securinets Club (verticale)
+  (les autres images d'activités sont dans public/activities/, voir son LISEZMOI.txt)
+
+Vidéos : dans public/videos/ (football.mp4 + football-poster.jpg -> onglet Football).
+Pour ajouter une photo : la déposer ici, puis l'ajouter dans src/constants/profile.ts
+(tableau interests ou activities).

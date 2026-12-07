@@ -1,0 +1,15 @@
+Certificats de la section "Certifications" (PDF ou image), nommés organisme-titre :
+- nvidia-dli-fundamentals-of-deep-learning.pdf
+- ef-set-english-b2.pdf
+- datacamp-intermediate-python-for-developers.pdf
+- datacamp-python-programming-fundamentals.pdf
+- datacamp-data-types-in-python.pdf
+- datacamp-introduction-to-shell.pdf
+- datacamp-object-oriented-programming-in-python.pdf
+- datacamp-python-toolbox.pdf
+- datacamp-data-manipulation-with-pandas.jpg
+- epi-vr-workshop-appreciation.jpg
+
+Pour en ajouter un : déposer le fichier ici, puis ajouter une entrée dans le tableau
+certifications de src/constants/profile.ts (champ file). Le bouton "View certificate"
+n'apparaît que si le fichier existe.

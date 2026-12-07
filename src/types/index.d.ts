@@ -1,40 +1,60 @@
-export type TCommonProps = {
-  title?: string;
-  name?: string;
-  icon?: string;
-};
+import type { L, Text } from "../i18n/lang";
 
 export type TExperience = {
-  companyName: string;
+  title: Text;
+  companyName: Text;
+  icon: string;
   iconBg: string;
-  date: string;
-  points: string[];
-} & Required<Omit<TCommonProps, "name">>;
+  date: L;
+  points: Text[];
+};
 
 export type TTestimonial = {
+  name: string;
   testimonial: string;
   designation: string;
   company: string;
   image: string;
-} & Required<Pick<TCommonProps, "name">>;
+};
 
 export type TProject = {
-  description: string;
+  name: Text;
+  description: L;
   tags: {
     name: string;
     color: string;
   }[];
+  /** Fallback image (GitHub preview) when there is no screenshot. */
   image: string;
-  sourceCodeLink: string;
-} & Required<Pick<TCommonProps, "name">>;
+  /** No link = no GitHub button on the card. */
+  sourceCodeLink?: string;
+  /** Real screenshots in public/projects/<name>/: the first one is the card image. */
+  screenshots?: TScreenshot[];
+};
 
-export type TTechnology = Required<Omit<TCommonProps, "title">>;
+/** Same shape as TPhoto (profile.ts), so it opens in the Lightbox. */
+export type TScreenshot = {
+  src: string;
+  alt: L;
+  caption: L;
+  /** CSS object-position in the card image (default: center). */
+  position?: string;
+};
+
+export type TTechnology = {
+  name: Text;
+  icon: string;
+};
 
 export type TNavLink = {
   id: string;
-} & Required<Pick<TCommonProps, "title">>;
+  title: L;
+};
 
-export type TService = Required<Omit<TCommonProps, "name">>;
+export type TService = {
+  title: L;
+  icon: string;
+};
 
 export type TMotion = {
   direction: "up" | "down" | "left" | "right" | "";

@@ -1,0 +1,7 @@
+Fichiers de la section "Activities", un dossier par activité :
+- nuit-info/memoria-title.jpg, nuit-info/memoria-hall.jpg   Nuit de l'Info 2026 (format 3:2)
+- ageos/certificate.jpg                                      certificat du Hackathon AGEOS
+
+Les photos du Hackathon AGEOS sont dans public/photos/ (hackathon.jpg, pitch.jpg).
+Images au format 3:2, 1500 px de large maximum. Pas de code source ici : mettre un lien
+vers le dépôt GitHub dans le champ links de l'activité (src/constants/profile.ts).

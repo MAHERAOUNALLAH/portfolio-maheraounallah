@@ -1,176 +1,176 @@
-import React, { useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { SectionWrapper } from "../../hoc";
-import { fadeIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import {
-  visibleProofs,
+  visibleInterests,
+  beyondBridge,
   todo,
-  TProof,
+  TInterest,
+  TPhoto,
   SHOW_DRAFTS,
 } from "../../constants/profile";
+import { useReveal } from "../../utils/useReveal";
+import { ui, useLang } from "../../i18n/lang";
 import { Header } from "../atoms/Header";
 import { SmartText } from "../atoms/SmartText";
+import PhotoTile from "../atoms/PhotoTile";
+import Lightbox from "../atoms/Lightbox";
+import VideoTile from "../atoms/VideoTile";
 
-/** Photo en lazy loading ; si le fichier n'existe pas encore, affiche un placeholder visible. */
-const ProofPhoto: React.FC<{ proof: TProof }> = ({ proof }) => {
-  const [failed, setFailed] = useState(false);
-
-  if (failed) {
-    return (
-      <div className="bg-black-100 flex h-full w-full items-center justify-center p-4 text-center">
-        <SmartText
-          text={todo(
-            `photo ${proof.photo.replace(/^.*?photos\//, "public/photos/")}`
-          )}
-          className="text-[13px]"
-        />
-      </div>
-    );
-  }
+/** "From the fields to AI": closes the Agriculture tab. */
+const Bridge = () => {
+  const { t } = useLang();
 
   return (
-    <img
-      src={proof.photo}
-      alt={proof.photoAlt}
-      loading="lazy"
-      decoding="async"
-      width={600}
-      height={400}
-      onError={() => setFailed(true)}
-      className="h-full w-full object-cover"
-    />
+    <div className="green-pink-gradient shadow-card mt-12 rounded-[24px] p-[1px]">
+      <div className="bg-tertiary rounded-[23px] px-6 py-8 sm:px-10 sm:py-10">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#00cea8]">
+          {t(beyondBridge.label)}
+        </p>
+        <h3 className="mt-2 text-[26px] font-black text-white sm:text-[36px]">
+          {t(beyondBridge.title)}
+        </h3>
+        <p className="text-white-100 mt-4 max-w-3xl text-[16px] leading-[28px] sm:text-[18px] sm:leading-[30px]">
+          {t(beyondBridge.text)}
+        </p>
+      </div>
+    </div>
   );
 };
 
-/** Note interne : visible uniquement en local (npm run dev), jamais sur le site publié. */
-const ValidateBadge = () =>
-  SHOW_DRAFTS ? (
-    <span className="rounded-full bg-amber-400/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black">
-      À valider
-    </span>
-  ) : null;
-
-const ProofCard: React.FC<{ proof: TProof; index: number }> = ({
-  proof,
-  index,
-}) => {
-  const [flipped, setFlipped] = useState(false);
-  const reduceMotion = useReducedMotion();
-  const step = String(index + 1).padStart(2, "0");
+const InterestPanel: React.FC<{
+  interest: TInterest;
+  onOpen: (photo: TPhoto) => void;
+}> = ({ interest, onOpen }) => {
+  const videos = interest.videos ?? [];
+  const empty = interest.photos.length + videos.length === 0;
 
   return (
-    <motion.li variants={fadeIn("up", "spring", index * 0.15, 0.75)}>
-      {/* Étape du parcours */}
-      <div className="mb-3 flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#915EFF] text-[13px] font-bold text-white">
-          {step}
-        </span>
-        <span className="text-secondary text-[14px] uppercase tracking-wider">
-          {proof.stage}
-        </span>
-        <span className="green-pink-gradient h-[2px] flex-1 rounded-full opacity-60" />
-      </div>
+    <>
+      <SmartText
+        as="p"
+        text={interest.intro}
+        className="text-white-100 max-w-3xl text-[16px] leading-[28px] sm:text-[18px] sm:leading-[30px]"
+      />
 
-      <button
-        type="button"
-        onClick={() => setFlipped((f) => !f)}
-        aria-pressed={flipped}
-        aria-label={`${proof.stage} — ${
-          flipped ? "show photo" : "show the proof"
-        }`}
-        className="perspective block h-[440px] w-full rounded-[20px] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
-      >
-        <motion.div
-          className="preserve-3d relative h-full w-full"
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : { type: "spring", stiffness: 120, damping: 16 }
-          }
-        >
-          {/* Recto : photo + compétence */}
-          <div
-            className="backface-hidden green-pink-gradient shadow-card absolute inset-0 rounded-[20px] p-[1px]"
-            aria-hidden={flipped}
-          >
-            <div className="bg-tertiary flex h-full flex-col overflow-hidden rounded-[20px]">
-              <div className="relative h-[260px] w-full overflow-hidden">
-                <ProofPhoto proof={proof} />
-                {proof.toValidate && (
-                  <div className="absolute left-3 top-3">
-                    <ValidateBadge />
-                  </div>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-secondary text-[12px] uppercase tracking-wider">
-                  Skill
-                </p>
-                <SmartText
-                  as="h3"
-                  text={proof.skill}
-                  className="mt-1 text-[20px] font-bold text-white"
-                />
-                <p className="mt-auto text-[13px] text-[#dfd9ff]">
-                  Tap to see the proof ↻
-                </p>
-              </div>
-            </div>
-          </div>
+      {empty && SHOW_DRAFTS ? (
+        <p className="mt-8">
+          <SmartText
+            text={todo(
+              `photos for "${interest.id}" in public/photos/ + profile.ts`
+            )}
+          />
+        </p>
+      ) : (
+        <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {interest.photos.map((photo) => (
+            <PhotoTile key={photo.src} photo={photo} onOpen={onOpen} />
+          ))}
+          {videos.map((video) => (
+            <VideoTile key={video.src} video={video} />
+          ))}
+        </div>
+      )}
 
-          {/* Verso : fait précis */}
-          <div
-            className="backface-hidden rotate-y-180 green-pink-gradient shadow-card absolute inset-0 rounded-[20px] p-[1px]"
-            aria-hidden={!flipped}
-          >
-            <div className="bg-tertiary flex h-full flex-col rounded-[20px] p-6">
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-secondary text-[12px] uppercase tracking-wider">
-                  The proof
-                </p>
-                {proof.toValidate && <ValidateBadge />}
-              </div>
-              <SmartText
-                as="h3"
-                text={proof.skill}
-                className="mt-3 text-[20px] font-bold text-white"
-              />
-              <SmartText
-                as="p"
-                text={proof.fact}
-                className="text-white-100 mt-4 text-[16px] leading-[26px]"
-              />
-              <p className="mt-auto text-[13px] text-[#dfd9ff]">
-                Tap to go back ↺
-              </p>
-            </div>
-          </div>
-        </motion.div>
-      </button>
-    </motion.li>
+      {interest.id === "agriculture" && <Bridge />}
+    </>
   );
 };
 
 const Beyond = () => {
+  const { t } = useLang();
+  const reveal = useReveal();
+  const reduceMotion = useReducedMotion();
+  const [selectedId, setSelectedId] = useState(visibleInterests[0]?.id);
+  const [lightbox, setLightbox] = useState<TPhoto | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
+
+  const selectedIndex = Math.max(
+    0,
+    visibleInterests.findIndex((i) => i.id === selectedId)
+  );
+  const selected = visibleInterests[selectedIndex];
+
+  // Tabs pattern: arrows move between tabs (and select them), Home / End jump to the ends.
+  const onTabKeyDown = (e: React.KeyboardEvent) => {
+    const last = visibleInterests.length - 1;
+    const keys: Record<string, number> = {
+      ArrowRight: selectedIndex === last ? 0 : selectedIndex + 1,
+      ArrowLeft: selectedIndex === 0 ? last : selectedIndex - 1,
+      Home: 0,
+      End: last,
+    };
+    const next = keys[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setSelectedId(visibleInterests[next].id);
+    tabRefs.current[next]?.focus();
+  };
+
+  if (!selected) return null;
+
   return (
     <>
       <Header useMotion={true} {...config.sections.beyond} />
 
       <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
+        variants={reveal("", 0.1)}
         className="text-secondary mt-4 max-w-3xl text-[17px] leading-[30px]"
       >
-        {config.sections.beyond.content}
+        {t(config.sections.beyond.content)}
       </motion.p>
 
-      <ol className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleProofs.map((proof, index) => (
-          <ProofCard key={proof.id} proof={proof} index={index} />
-        ))}
-      </ol>
+      <motion.div
+        variants={reveal("up", 0.15)}
+        role="tablist"
+        aria-label={t(ui.interestCategories)}
+        onKeyDown={onTabKeyDown}
+        className="mt-10 flex flex-wrap gap-3"
+      >
+        {visibleInterests.map((interest, index) => {
+          const active = index === selectedIndex;
+          return (
+            <button
+              key={interest.id}
+              ref={(el) => (tabRefs.current[index] = el)}
+              type="button"
+              role="tab"
+              id={`interest-tab-${interest.id}`}
+              aria-selected={active}
+              aria-controls={`interest-panel-${interest.id}`}
+              tabIndex={active ? 0 : -1}
+              onClick={() => setSelectedId(interest.id)}
+              className={`rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816] ${
+                active
+                  ? "bg-[#915EFF] text-white shadow-[0_8px_30px_-8px_rgba(145,94,255,0.8)]"
+                  : "bg-tertiary text-secondary hover:text-white"
+              }`}
+            >
+              {t(interest.label)}
+            </button>
+          );
+        })}
+      </motion.div>
+
+      {/* key = category: the new panel mounts at once and fades in */}
+      <motion.div
+        key={selected.id}
+        role="tabpanel"
+        id={`interest-panel-${selected.id}`}
+        aria-labelledby={`interest-tab-${selected.id}`}
+        tabIndex={0}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.25 }}
+        className="mt-10 rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050816]"
+      >
+        <InterestPanel interest={selected} onOpen={setLightbox} />
+      </motion.div>
+
+      <Lightbox photo={lightbox} onClose={closeLightbox} />
     </>
   );
 };

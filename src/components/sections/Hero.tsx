@@ -6,6 +6,7 @@ import { config } from "../../constants/config";
 import AvatarTurntable from "../atoms/AvatarTurntable";
 import { ComputersCanvas } from "../canvas";
 import { useInView } from "../../utils/useInView";
+import { ui, useLang } from "../../i18n/lang";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
@@ -62,6 +63,7 @@ const PcStage: React.FC<{
   className: string;
 }> = ({ show, draggable, className }) => {
   const [dragged, setDragged] = useState(false);
+  const { t } = useLang();
 
   return (
     <div className={`relative ${className}`}>
@@ -94,7 +96,7 @@ const PcStage: React.FC<{
           >
             <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
           </svg>
-          Drag to rotate
+          {t(ui.dragToRotate)}
         </p>
       )}
     </div>
@@ -114,6 +116,7 @@ const Hero = () => {
   const isDesktop = useIsDesktop();
   const inView = useInView(sectionRef);
   const pageIdle = usePageIdle();
+  const { t } = useLang();
   const showPc = inView && pageIdle;
 
   return (
@@ -132,14 +135,15 @@ const Hero = () => {
 
           <div className="min-w-0 flex-1">
             <h1 className={`${styles.heroHeadText} text-white`}>
-              Hi, I'm <span className="text-[#915EFF]">{config.hero.name}</span>
+              {t(ui.greeting)}{" "}
+              <span className="text-[#915EFF]">{config.hero.name}</span>
             </h1>
             <p className={`${styles.heroSubText} text-white-100 mt-2`}>
-              {config.hero.p[0]} <br className="hidden sm:block" />
-              {config.hero.p[1]}
+              {t(config.hero.p[0])} <br className="hidden sm:block" />
+              {t(config.hero.p[1])}
             </p>
             <p className="text-secondary mt-4 max-w-xl text-[14px] sm:text-[17px] sm:leading-[28px]">
-              {config.hero.intro}
+              {t(config.hero.intro)}
             </p>
 
             {/* PC under the text, beside the violet line */}
@@ -165,7 +169,7 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 flex w-full items-center justify-center pb-10 pt-14 md:absolute md:bottom-8 md:pb-0 md:pt-0">
-        <a href="#about" aria-label="Scroll to About">
+        <a href="#about" aria-label={t(ui.scrollToAbout)}>
           <div className="border-secondary flex h-[64px] w-[35px] items-start justify-center rounded-3xl border-4 p-2">
             <motion.div
               animate={{

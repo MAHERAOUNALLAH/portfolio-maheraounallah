@@ -1,0 +1,10 @@
+Fichiers de la section "Creative work", un dossier par création :
+- genai-medfilm/  genai-medfilm.mp4 (H.264 + AAC, 720p) + poster.jpg
+- choufli-hal/    entrance, living-room, living-room-wide, dining-room, kitchen,
+                  bedroom, shop, office, office-wide (.jpg)
+- car-scene/      car-scene.jpg
+
+Images : JPG, 1600 px maximum sur le plus grand côté.
+Vidéos : H.264 + AAC, moins de 25 Mo, toujours avec une image poster.
+Pour ajouter une création : déposer les fichiers ici, puis l'ajouter dans le tableau
+creativeWorks de src/constants/profile.ts (photos et/ou videos).

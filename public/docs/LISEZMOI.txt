@@ -1,6 +1,10 @@
-Déposer ici :
-- cv-europass-fr.pdf
-- cv-europass-en.pdf
-- cv-classique.pdf
-- cv-video.mp4 (optionnel, affiché "Coming soon" tant qu'absent)
-- lettre-motivation.pdf (optionnel, idem)
+Documents de la section "Documents" (noms exacts) :
+- cv-europass-fr.pdf     CV Europass en français (2 pages)
+- cv-europass-en.pdf     CV Europass en anglais (2 pages)
+- cv-classique.pdf       CV français d'une page
+- lettre-motivation.pdf  lettre de motivation
+- cv-video.mp4           CV vidéo (H.264 + AAC, 1080p maximum, moins de 25 Mo)
+- cv-video-poster.jpg    image affichée avant la lecture de la vidéo
+
+Un fichier absent est affiché "Coming soon" en local et masqué sur le site publié.
+Ne publiez pas votre adresse ni votre date de naissance : déposez des copies caviardées.

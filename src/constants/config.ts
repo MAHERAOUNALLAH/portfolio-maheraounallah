@@ -1,10 +1,13 @@
 import { profile, dotcomInternship } from "./profile";
+import type { L } from "../i18n/lang";
 
 type TSection = {
-  p: string;
-  h2: string;
-  content?: string;
+  p: L;
+  h2: L;
+  content?: L;
 };
+
+type TField = { span: L; placeholder: L };
 
 type TConfig = {
   html: {
@@ -14,23 +17,14 @@ type TConfig = {
   };
   hero: {
     name: string;
-    p: string[];
-    intro: string;
+    p: L[];
+    intro: L;
   };
   contact: {
     form: {
-      name: {
-        span: string;
-        placeholder: string;
-      };
-      email: {
-        span: string;
-        placeholder: string;
-      };
-      message: {
-        span: string;
-        placeholder: string;
-      };
+      name: TField;
+      email: TField;
+      message: TField;
     };
   } & TSection;
   sections: {
@@ -40,6 +34,9 @@ type TConfig = {
     feedbacks: TSection;
     works: Required<TSection>;
     beyond: Required<TSection>;
+    activities: TSection;
+    certifications: TSection;
+    creative: TSection;
     documents: Required<TSection>;
   };
 };
@@ -56,25 +53,38 @@ export const config: TConfig = {
     intro: profile.shortIntro,
   },
   contact: {
-    p: "Get in touch",
-    h2: "Contact.",
+    p: { en: "Get in touch", fr: "Me contacter" },
+    h2: { en: "Contact.", fr: "Contact." },
     form: {
       name: {
-        span: "Your Name",
-        placeholder: "What's your name?",
+        span: { en: "Your Name", fr: "Votre nom" },
+        placeholder: {
+          en: "What's your name?",
+          fr: "Comment vous appelez-vous ?",
+        },
       },
-      email: { span: "Your Email", placeholder: "What's your email?" },
+      email: {
+        span: { en: "Your Email", fr: "Votre e-mail" },
+        placeholder: {
+          en: "What's your email?",
+          fr: "Quelle est votre adresse e-mail ?",
+        },
+      },
       message: {
-        span: "Your Message",
-        placeholder: "Internship, project, collaboration...",
+        span: { en: "Your Message", fr: "Votre message" },
+        placeholder: {
+          en: "Internship, project, collaboration...",
+          fr: "Stage, projet, collaboration...",
+        },
       },
     },
   },
   sections: {
     about: {
-      p: "Introduction",
-      h2: "Overview.",
-      content: `I'm a third-year Computer Science student at ISITCOM (University of
+      p: { en: "Introduction", fr: "Introduction" },
+      h2: { en: "Overview.", fr: "Présentation." },
+      content: {
+        en: `I'm a third-year Computer Science student at ISITCOM (University of
       Sousse), awarded the distinction "Very Good" in both completed years.
       I work on applied artificial intelligence and computer vision, and I'm
       developing a final-year project on the 3D reconstruction of fruit trees
@@ -82,38 +92,70 @@ export const config: TConfig = {
       (Devoteam Tunisia, ${dotcomInternship.company}) and several projects, I've built RAG-powered
       assistants with Python, LLMs and PostgreSQL, as well as React, Next.js and
       Three.js web experiences. I speak Arabic, French and English.`,
+        fr: `Je suis en troisième année de licence d'informatique à l'ISITCOM
+      (Université de Sousse), avec la mention « Très Bien » lors des deux années
+      validées. Je travaille sur l'intelligence artificielle appliquée et la
+      vision par ordinateur, et je développe un projet de fin d'études sur la
+      reconstruction 3D d'arbres fruitiers et le calcul automatique du volume de
+      la canopée. À travers deux stages (Devoteam Tunisia, ${dotcomInternship.company}) et plusieurs
+      projets, j'ai conçu des assistants basés sur le RAG avec Python, des LLM et
+      PostgreSQL, ainsi que des expériences web en React, Next.js et Three.js.
+      Je parle arabe, français et anglais.`,
+      },
     },
     experience: {
-      p: "What I have done so far",
-      h2: "Experience & Education.",
+      p: { en: "What I have done so far", fr: "Mon parcours" },
+      h2: { en: "Experience & Education.", fr: "Expérience & formation." },
     },
     tech: {
-      p: "What I work with",
-      h2: "Tech stack.",
+      p: { en: "What I work with", fr: "Mes outils" },
+      h2: { en: "Tech stack.", fr: "Technologies." },
     },
     feedbacks: {
-      p: "What others say",
-      h2: "Testimonials.",
+      p: { en: "What others say", fr: "Ce qu'on dit de moi" },
+      h2: { en: "Testimonials.", fr: "Témoignages." },
     },
     beyond: {
-      p: "Beyond the code",
-      h2: "Since childhood.",
-      content: `What I practise away from the keyboard shaped how I work.
-      Each card is a real moment of my journey: tap it to see the proof behind
-      the skill.`,
+      p: { en: "Beyond the code", fr: "Au-delà du code" },
+      h2: { en: "Interests.", fr: "Centres d'intérêt." },
+      content: {
+        en: "What I do away from the keyboard shaped how I work.",
+        fr: "Ce que je fais loin du clavier a façonné ma façon de travailler.",
+      },
+    },
+    activities: {
+      p: { en: "Hands-on experience", fr: "Expérience de terrain" },
+      h2: { en: "Activities.", fr: "Activités." },
+    },
+    certifications: {
+      p: { en: "Credentials", fr: "Attestations" },
+      h2: { en: "Certifications.", fr: "Certifications." },
+    },
+    creative: {
+      p: { en: "Creative side", fr: "Côté créatif" },
+      h2: { en: "Creative work.", fr: "Créations." },
     },
     documents: {
-      p: "Download",
-      h2: "Documents.",
-      content: `My résumés and application documents, ready to preview or
+      p: { en: "Download", fr: "Télécharger" },
+      h2: { en: "Documents.", fr: "Documents." },
+      content: {
+        en: `My résumés and application documents, ready to preview or
       download. Every document tells the same story as this site.`,
+        fr: `Mes CV et documents de candidature, à consulter ou à télécharger.
+      Chaque document raconte la même histoire que ce site.`,
+      },
     },
     works: {
-      p: "My work",
-      h2: "Projects.",
-      content: `A selection of projects from my GitHub, covering AI, computer
+      p: { en: "My work", fr: "Mes réalisations" },
+      h2: { en: "Projects.", fr: "Projets." },
+      content: {
+        en: `A selection of projects from my GitHub, covering AI, computer
     vision, 3D and full-stack web development. Click the GitHub icon on a card
     to open its source code, or browse everything at github.com/MAHERAOUNALLAH.`,
+        fr: `Une sélection de projets de mon GitHub : IA, vision par ordinateur,
+    3D et développement web full-stack. Cliquez sur l'icône GitHub d'une carte
+    pour ouvrir son code source, ou parcourez tout sur github.com/MAHERAOUNALLAH.`,
+      },
     },
   },
 };

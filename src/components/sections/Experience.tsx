@@ -11,8 +11,10 @@ import { SectionWrapper } from "../../hoc";
 import { Header } from "../atoms/Header";
 import { TExperience } from "../../types";
 import { config } from "../../constants/config";
+import { useLang } from "../../i18n/lang";
 
 const ExperienceCard: React.FC<TExperience> = (experience) => {
+  const { t } = useLang();
   return (
     <VerticalTimelineElement
       contentStyle={{
@@ -20,25 +22,27 @@ const ExperienceCard: React.FC<TExperience> = (experience) => {
         color: "#fff",
       }}
       contentArrowStyle={{ borderRight: "7px solid  #232631" }}
-      date={experience.date}
+      date={t(experience.date)}
       iconStyle={{ background: experience.iconBg }}
       icon={
         <div className="flex h-full w-full items-center justify-center">
           <img
             src={experience.icon}
-            alt={experience.companyName}
+            alt={t(experience.companyName)}
             className="h-[60%] w-[60%] object-contain"
           />
         </div>
       }
     >
       <div>
-        <h3 className="text-[24px] font-bold text-white">{experience.title}</h3>
+        <h3 className="text-[24px] font-bold text-white">
+          {t(experience.title)}
+        </h3>
         <p
           className="text-secondary text-[16px] font-semibold"
           style={{ margin: 0 }}
         >
-          {experience.companyName}
+          {t(experience.companyName)}
         </p>
       </div>
 
@@ -48,7 +52,7 @@ const ExperienceCard: React.FC<TExperience> = (experience) => {
             key={`experience-point-${index}`}
             className="text-white-100 pl-1 text-[14px] tracking-wider"
           >
-            {point}
+            {t(point)}
           </li>
         ))}
       </ul>

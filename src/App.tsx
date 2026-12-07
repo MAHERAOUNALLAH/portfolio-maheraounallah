@@ -9,6 +9,9 @@ import {
   Tech,
   Works,
   Beyond,
+  Activities,
+  Certifications,
+  Creative,
   Documents,
   StarsCanvas,
 } from "./components";
@@ -32,8 +35,11 @@ const App = () => {
         </div>
         <About />
         <Experience />
+        {sectionVisible.certifications && <Certifications />}
         <Tech />
         <Works />
+        {sectionVisible.activities && <Activities />}
+        {sectionVisible.creative && <Creative />}
         {sectionVisible.beyond && <Beyond />}
         {sectionVisible.documents && <Documents />}
         {/* <Feedbacks /> — hidden until real testimonials are added in src/constants/index.ts */}

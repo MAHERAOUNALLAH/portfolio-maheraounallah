@@ -10,6 +10,7 @@ import * as THREE from "three";
 
 import { TTechnology } from "../../types";
 import { hasWebGL } from "../../utils/webgl";
+import { useLang } from "../../i18n/lang";
 
 /**
  * All the tech balls are drawn in ONE canvas.
@@ -115,6 +116,7 @@ const Balls: React.FC<{
 const TechBallsCanvas: React.FC<{ technologies: TTechnology[] }> = ({
   technologies,
 }) => {
+  const { t } = useLang();
   const containerRef = useRef<HTMLDivElement>(null);
   const cellRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [slots, setSlots] = useState<TSlot[]>([]);
@@ -214,7 +216,7 @@ const TechBallsCanvas: React.FC<{ technologies: TTechnology[] }> = ({
       <ul className="relative flex flex-row flex-wrap justify-center gap-10">
         {technologies.map((technology, index) => (
           <li
-            key={technology.name}
+            key={technology.icon}
             ref={(el) => (cellRefs.current[index] = el)}
             className="group relative h-28 w-28 cursor-grab touch-pan-y select-none active:cursor-grabbing"
             onPointerEnter={() => (interaction.current.hovered = index)}
@@ -236,7 +238,7 @@ const TechBallsCanvas: React.FC<{ technologies: TTechnology[] }> = ({
               />
             )}
             <span className="text-secondary pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[13px] opacity-0 transition-opacity group-hover:opacity-100">
-              {technology.name}
+              {t(technology.name)}
             </span>
           </li>
         ))}

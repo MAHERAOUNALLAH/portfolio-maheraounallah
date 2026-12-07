@@ -15,6 +15,9 @@ import Feedbacks from "./sections/Feedbacks";
 import Contact from "./sections/Contact";
 import Documents from "./sections/Documents";
 import Beyond from "./sections/Beyond";
+import Activities from "./sections/Activities";
+import Certifications from "./sections/Certifications";
+import Creative from "./sections/Creative";
 import CanvasLoader from "./layout/Loader";
 
 export {
@@ -28,6 +31,9 @@ export {
   Contact,
   Documents,
   Beyond,
+  Activities,
+  Certifications,
+  Creative,
   CanvasLoader,
   EarthCanvas,
   TechBallsCanvas,

@@ -1,0 +1,10 @@
+Captures des projets (section "Projects"), un dossier par projet :
+- quality-research/signup.jpg
+- face-recognition/camera-maher.jpg
+- telegram-assistant/telegram-chat.jpg, workflow-voice.jpg, workflow-memory.jpg, workflow-database.jpg
+- anmps-chatbot/web-demo.jpg
+
+JPG, 1600 px maximum. La première capture d'un projet devient l'image de sa carte ;
+les suivantes s'affichent en vignettes. Clic = agrandissement.
+Pour en ajouter : déposer le fichier ici, puis l'ajouter au champ screenshots du projet
+dans src/constants/index.ts. Sans capture, la carte garde l'aperçu GitHub.

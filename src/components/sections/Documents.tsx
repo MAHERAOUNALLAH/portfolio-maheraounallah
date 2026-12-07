@@ -8,6 +8,7 @@ import { visibleDocuments, TDocument } from "../../constants/profile";
 import { useFileAvailable } from "../../utils/useFileAvailable";
 import { Header } from "../atoms/Header";
 import { InternshipCard } from "../atoms/InternshipCard";
+import { ui, useLang } from "../../i18n/lang";
 
 const buttonBase =
   "inline-flex items-center justify-center rounded-xl px-4 py-2 text-[14px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]";
@@ -40,12 +41,15 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
   index,
 }) => {
   const status = useFileAvailable(doc.url);
+  const { t } = useLang();
   const available = status === "available";
 
   return (
     <motion.article
+      // the video card is the target of the "Watch my video CV" button (About)
+      id={doc.kind === "video" ? doc.id : undefined}
       variants={fadeIn("up", "spring", index * 0.15, 0.75)}
-      className="bg-tertiary shadow-card flex flex-col rounded-[20px] p-6"
+      className="bg-tertiary shadow-card flex scroll-mt-28 flex-col rounded-[20px] p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <DocIcon kind={doc.kind} />
@@ -57,19 +61,23 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
           )}
           {status === "missing" && (
             <span className="rounded-full border border-dashed border-[#915EFF] px-3 py-1 text-[12px] font-semibold text-[#dfd9ff]">
-              Coming soon
+              {t(ui.comingSoon)}
             </span>
           )}
         </div>
       </div>
 
-      <h3 className="mt-4 text-[20px] font-bold text-white">{doc.title}</h3>
-      <p className="text-secondary mt-1 text-[14px]">{doc.description}</p>
+      <h3 className="mt-4 text-[20px] font-bold text-white">{t(doc.title)}</h3>
+      <p className="text-secondary mt-1 text-[14px]">{t(doc.description)}</p>
 
       {available && doc.kind === "video" && (
         <video
-          className="mt-4 w-full rounded-xl bg-black"
+          className="mt-4 aspect-video w-full rounded-xl bg-black object-cover"
           src={doc.url}
+          poster={doc.poster}
+          width={1280}
+          height={720}
+          aria-label={t(doc.title)}
           controls
           playsInline
           preload="none"
@@ -86,7 +94,7 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
                 rel="noreferrer"
                 className={`${buttonBase} bg-black-100 text-white hover:bg-[#1d1836]`}
               >
-                Preview
+                {t(ui.preview)}
               </a>
             )}
             <a
@@ -94,7 +102,7 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
               download={doc.downloadName}
               className={`${buttonBase} bg-[#915EFF] text-white hover:bg-[#804dee]`}
             >
-              Download
+              {t(ui.download)}
             </a>
           </>
         ) : (
@@ -102,7 +110,7 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
             className={`${buttonBase} bg-black-100 text-secondary cursor-not-allowed`}
             aria-disabled="true"
           >
-            {status === "checking" ? "Checking…" : "Available soon"}
+            {t(status === "checking" ? ui.checking : ui.availableSoon)}
           </span>
         )}
       </div>
@@ -111,6 +119,7 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
 };
 
 const Documents = () => {
+  const { t } = useLang();
   return (
     <>
       <Header useMotion={true} {...config.sections.documents} />
@@ -119,7 +128,7 @@ const Documents = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="text-secondary mt-4 max-w-3xl text-[17px] leading-[30px]"
       >
-        {config.sections.documents.content}
+        {t(config.sections.documents.content)}
       </motion.p>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -132,7 +141,7 @@ const Documents = () => {
         variants={fadeIn("up", "spring", 0.3, 0.75)}
         className="mt-12"
       >
-        <InternshipCard heading="Featured in my résumés — internship 2025" />
+        <InternshipCard heading={ui.featuredInternship} />
       </motion.div>
     </>
   );

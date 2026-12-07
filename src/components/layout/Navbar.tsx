@@ -5,11 +5,45 @@ import { styles } from "../../constants/styles";
 import { navLinks, GITHUB_URL } from "../../constants";
 import { logo, menu, close, github } from "../../assets";
 import { config } from "../../constants/config";
+import { LANGS, ui, useLang } from "../../i18n/lang";
+import { scrollToSection } from "../../utils/scrollToSection";
+
+/** EN | FR switch; the active language is highlighted. */
+const LanguageSwitch = () => {
+  const { lang, setLang, t } = useLang();
+
+  return (
+    <div
+      role="group"
+      aria-label={t(ui.language)}
+      className="border-secondary/40 flex items-center rounded-full border p-0.5 text-[13px] font-semibold"
+    >
+      {LANGS.map((code) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-pressed={lang === code}
+          title={code === lang ? undefined : t(ui.switchTo)}
+          onClick={() => setLang(code)}
+          className={`rounded-full px-2.5 py-1 uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] ${
+            lang === code
+              ? "bg-[#915EFF] text-white"
+              : "text-secondary hover:text-white"
+          }`}
+        >
+          {code}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 const Navbar = () => {
   const [active, setActive] = useState<string | null>();
   const [toggle, setToggle] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t } = useLang();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -65,22 +99,30 @@ const Navbar = () => {
           }}
         >
           <img src={logo} alt="" className="h-9 w-9 object-contain" />
-          <p className="flex cursor-pointer text-[18px] font-bold text-white ">
+          <p className="flex cursor-pointer whitespace-nowrap text-[18px] font-bold text-white">
             {config.html.title}
           </p>
         </Link>
 
-        <ul className="hidden list-none flex-row items-center gap-6 md:flex lg:gap-8">
+        <ul className="hidden list-none flex-row items-center gap-3 xl:flex min-[1420px]:gap-5">
           {navLinks.map((nav) => (
             <li
               key={nav.id}
               className={`${
                 active === nav.id ? "text-white" : "text-secondary"
-              } cursor-pointer text-[16px] font-medium hover:text-white lg:text-[17px]`}
+              } cursor-pointer whitespace-nowrap text-[15px] font-medium hover:text-white`}
             >
-              <a href={`#${nav.id}`}>{nav.title}</a>
+              <a
+                href={`#${nav.id}`}
+                onClick={(e) => scrollToSection(e, nav.id)}
+              >
+                {t(nav.title)}
+              </a>
             </li>
           ))}
+          <li>
+            <LanguageSwitch />
+          </li>
           <li>
             <a
               href={GITHUB_URL}
@@ -97,10 +139,11 @@ const Navbar = () => {
           </li>
         </ul>
 
-        <div className="flex flex-1 items-center justify-end md:hidden">
+        <div className="flex flex-1 items-center justify-end gap-4 xl:hidden">
+          <LanguageSwitch />
           <button
             type="button"
-            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-label={t(toggle ? ui.closeMenu : ui.openMenu)}
             aria-expanded={toggle}
             onClick={() => setToggle(!toggle)}
           >
@@ -127,7 +170,12 @@ const Navbar = () => {
                     setToggle(!toggle);
                   }}
                 >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
+                  <a
+                    href={`#${nav.id}`}
+                    onClick={(e) => scrollToSection(e, nav.id)}
+                  >
+                    {t(nav.title)}
+                  </a>
                 </li>
               ))}
               <li className="font-poppins text-secondary text-[16px] font-medium">

@@ -7,6 +7,7 @@ import { SectionWrapper } from "../../hoc";
 import { slideIn } from "../../utils/motion";
 import { config } from "../../constants/config";
 import { Header } from "../atoms/Header";
+import { ui, useLang } from "../../i18n/lang";
 
 const INITIAL_STATE = Object.fromEntries(
   Object.keys(config.contact.form).map((input) => [input, ""])
@@ -31,6 +32,7 @@ const Contact = () => {
   const [form, setForm] = useState(INITIAL_STATE);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<TStatus>({ kind: "idle", text: "" });
+  const { t } = useLang();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | undefined
@@ -45,7 +47,9 @@ const Contact = () => {
     e.preventDefault();
 
     if (!emailjsReady) {
-      const subject = encodeURIComponent(`Portfolio contact — ${form.name}`);
+      const subject = encodeURIComponent(
+        `${t(ui.contactSubject)} — ${form.name}`
+      );
       const body = encodeURIComponent(
         `${form.message}\n\n${form.name} — ${form.email}`
       );
@@ -74,7 +78,7 @@ const Contact = () => {
           setLoading(false);
           setStatus({
             kind: "success",
-            text: "Thank you! I will get back to you as soon as possible.",
+            text: t(ui.sendSuccess),
           });
           setForm(INITIAL_STATE);
         },
@@ -83,7 +87,7 @@ const Contact = () => {
           console.error(error);
           setStatus({
             kind: "error",
-            text: `Something went wrong. You can also write to me at ${config.html.email}.`,
+            text: `${t(ui.sendError)} ${config.html.email}.`,
           });
         }
       );
@@ -112,13 +116,13 @@ const Contact = () => {
 
             return (
               <label key={input} className="flex flex-col">
-                <span className="mb-4 font-medium text-white">{span}</span>
+                <span className="mb-4 font-medium text-white">{t(span)}</span>
                 <Component
                   type={input === "email" ? "email" : "text"}
                   name={input}
                   value={form[`${input}`]}
                   onChange={handleChange}
-                  placeholder={placeholder}
+                  placeholder={t(placeholder)}
                   required
                   className="bg-tertiary placeholder:text-secondary rounded-lg border-none px-6 py-4 font-medium text-white outline-none"
                   {...(input === "message" && { rows: 7 })}
@@ -131,7 +135,7 @@ const Contact = () => {
             disabled={loading}
             className="bg-tertiary shadow-primary w-fit rounded-xl px-8 py-3 font-bold text-white shadow-md outline-none hover:bg-[#1d1836] focus-visible:ring-2 focus-visible:ring-[#915EFF] disabled:opacity-60"
           >
-            {loading ? "Sending..." : "Send"}
+            {t(loading ? ui.sending : ui.send)}
           </button>
           <p
             role="status"

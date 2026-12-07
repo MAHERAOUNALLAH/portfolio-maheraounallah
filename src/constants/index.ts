@@ -5,7 +5,9 @@ import type {
   TExperience,
   TTestimonial,
   TProject,
+  TScreenshot,
 } from "../types";
+import type { L } from "../i18n/lang";
 
 import {
   mobile,
@@ -32,8 +34,12 @@ import {
 
 import {
   profile,
+  devoteamInternship,
   dotcomInternship,
-  visibleProofs,
+  visibleInterests,
+  visibleActivities,
+  visibleCertifications,
+  visibleCreativeWorks,
   visibleDocuments,
 } from "./profile";
 
@@ -43,38 +49,41 @@ export const GITHUB_URL = profile.githubUrl;
 const repoPreview = (repo: string) =>
   `https://opengraph.githubassets.com/1/MAHERAOUNALLAH/${repo}`;
 const repoLink = (repo: string) => `${GITHUB_URL}/${repo}`;
+/** A screenshot in public/projects/. */
+const shot = (
+  path: string,
+  caption: L,
+  alt: L,
+  position?: string
+): TScreenshot => ({
+  src: `${import.meta.env.BASE_URL}projects/${path}`,
+  caption,
+  alt,
+  position,
+});
 
 /** Sections that only appear once they have content (see SHOW_DRAFTS in profile.ts). */
 export const sectionVisible = {
-  beyond: visibleProofs.length > 0,
+  activities: visibleActivities.length > 0,
+  beyond: visibleInterests.length > 0,
+  certifications: visibleCertifications.length > 0,
+  creative: visibleCreativeWorks.length > 0,
   documents: visibleDocuments.length > 0,
 };
 
 const allNavLinks: TNavLink[] = [
+  { id: "about", title: { en: "About", fr: "À propos" } },
+  { id: "work", title: { en: "Experience", fr: "Parcours" } },
   {
-    id: "about",
-    title: "About",
+    id: "certifications",
+    title: { en: "Certifications", fr: "Certifications" },
   },
-  {
-    id: "work",
-    title: "Experience",
-  },
-  {
-    id: "projects",
-    title: "Projects",
-  },
-  {
-    id: "beyond",
-    title: "Beyond code",
-  },
-  {
-    id: "documents",
-    title: "Documents",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "projects", title: { en: "Projects", fr: "Projets" } },
+  { id: "activities", title: { en: "Activities", fr: "Activités" } },
+  { id: "creative", title: { en: "Creative work", fr: "Créations" } },
+  { id: "beyond", title: { en: "Interests", fr: "Centres d'intérêt" } },
+  { id: "documents", title: { en: "Documents", fr: "Documents" } },
+  { id: "contact", title: { en: "Contact", fr: "Contact" } },
 ];
 
 export const navLinks = allNavLinks.filter(
@@ -83,19 +92,19 @@ export const navLinks = allNavLinks.filter(
 
 const services: TService[] = [
   {
-    title: "AI & RAG Developer",
+    title: { en: "AI & RAG Developer", fr: "Développement IA & RAG" },
     icon: backend,
   },
   {
-    title: "Computer Vision",
+    title: { en: "Computer Vision", fr: "Vision par ordinateur" },
     icon: creator,
   },
   {
-    title: "Frontend & 3D Developer",
+    title: { en: "Frontend & 3D Developer", fr: "Développement frontend & 3D" },
     icon: web,
   },
   {
-    title: "Full-Stack Web Apps",
+    title: { en: "Full-Stack Web Apps", fr: "Applications web full-stack" },
     icon: mobile,
   },
 ];
@@ -109,54 +118,79 @@ const technologies: TTechnology[] = [
   { name: "Next JS", icon: nextjs },
   { name: "Three JS", icon: threejs },
   { name: "OpenCV", icon: opencv },
-  { name: "Deep Learning", icon: pytorch },
+  { name: { en: "Deep Learning", fr: "Apprentissage profond" }, icon: pytorch },
   { name: "FastAPI", icon: fastapi },
   { name: "Flask", icon: flask },
   { name: "PostgreSQL", icon: postgresql },
   { name: "MongoDB", icon: mongodb },
   { name: "Docker", icon: docker },
-  { name: "3D Modelling", icon: blender },
+  { name: { en: "3D Modelling", fr: "Modélisation 3D" }, icon: blender },
   { name: "Git", icon: git },
 ];
 
 const experiences: TExperience[] = [
   {
-    title: "AI Developer Intern",
-    companyName: "Devoteam Tunisia — Tunis",
+    // Stage Devoteam 2026 : lu depuis profile.ts (source unique, voir devoteamInternship)
+    title: devoteamInternship.role,
+    companyName: `${devoteamInternship.company} — ${devoteamInternship.location}`,
     icon: backend,
     iconBg: "#383E56",
-    date: "Jun 2026 - Aug 2026",
-    points: [
-      "Designed and developed Medix, an intelligent conversational assistant automating patient reception for the GynTunis fertility clinic.",
-      "Built a Python (Flask) backend with an LLM integrated through RAG (vector embeddings).",
-      "PostgreSQL database with anonymisation of sensitive patient data.",
-      "Automated OCR extraction from medical documents and integrated third-party APIs (Twilio, OpenRouter, SMTP).",
-      "Worked directly with the client to analyse their needs.",
-    ],
+    date: devoteamInternship.period,
+    points: devoteamInternship.missions,
   },
   {
-    title: "Scrum Master — Quality & Research Platform",
-    companyName: "ISITCOM team project",
+    title: {
+      en: "Scrum Master — Quality & Research Platform",
+      fr: "Scrum Master — Plateforme Qualité & Recherche",
+    },
+    companyName: { en: "ISITCOM team project", fr: "Projet d'équipe ISITCOM" },
     icon: web,
     iconBg: "#E6DEDD",
-    date: "Feb 2026 - Apr 2026",
+    date: { en: "Feb 2026 - Apr 2026", fr: "févr. 2026 - avr. 2026" },
     points: [
-      "Led a 5-member team as Scrum Master: sprint planning, task allocation and delivery.",
-      "Web platform for managing quality and research information.",
-      "Stack: Next.js, TypeScript, React, MongoDB.",
+      {
+        en: "Led a 5-member team as Scrum Master: sprint planning, task allocation and delivery.",
+        fr: "Direction d'une équipe de 5 personnes en tant que Scrum Master : planification des sprints, répartition des tâches et livraison.",
+      },
+      {
+        en: "Web platform for managing quality and research information.",
+        fr: "Plateforme web de gestion des informations qualité et recherche.",
+      },
+      {
+        en: "Stack: Next.js, TypeScript, React, MongoDB.",
+        fr: "Technologies : Next.js, TypeScript, React, MongoDB.",
+      },
     ],
   },
   {
-    title: "Team Lead — Smart Bin Tracker",
-    companyName: "AGEOS Hackathon, 5th edition",
+    title: {
+      en: "Team Lead — Smart Bin Tracker",
+      fr: "Responsable d'équipe — Smart Bin Tracker",
+    },
+    companyName: {
+      en: "AGEOS Hackathon, 5th edition",
+      fr: "Hackathon AGEOS, 5e édition",
+    },
     icon: creator,
     iconBg: "#383E56",
-    date: "Oct 2025",
+    date: { en: "Oct 2025", fr: "oct. 2025" },
     points: [
-      "Coordinated a 5-member team across app development, AI, 3D modelling and hardware simulation.",
-      "Designed the 3D model of the bin, including compartments and sensor placement.",
-      "Integrated AI-based waste recognition to classify materials (paper, plastic, metal).",
-      "Simulated Arduino-based IoT fill-level sensors, with a web app showing bin status on Google Maps.",
+      {
+        en: "Coordinated a 5-member team across app development, AI, 3D modelling and hardware simulation.",
+        fr: "Coordination d'une équipe de 5 personnes : développement de l'application, IA, modélisation 3D et simulation matérielle.",
+      },
+      {
+        en: "Designed the 3D model of the bin, including compartments and sensor placement.",
+        fr: "Conception du modèle 3D de la poubelle, avec ses compartiments et l'emplacement des capteurs.",
+      },
+      {
+        en: "Integrated AI-based waste recognition to classify materials (paper, plastic, metal).",
+        fr: "Intégration d'une reconnaissance des déchets par IA pour trier les matériaux (papier, plastique, métal).",
+      },
+      {
+        en: "Simulated Arduino-based IoT fill-level sensors, with a web app showing bin status on Google Maps.",
+        fr: "Simulation de capteurs IoT de remplissage sur Arduino, avec une application web affichant l'état des poubelles sur Google Maps.",
+      },
     ],
   },
   // Stage Dotcom 2025 : lu depuis profile.ts (source unique, voir dotcomInternship)
@@ -168,20 +202,41 @@ const experiences: TExperience[] = [
     date: dotcomInternship.period,
     points: [
       ...dotcomInternship.missions,
-      `Technologies: ${dotcomInternship.technologies.join(", ")}.`,
+      {
+        en: `Technologies: ${dotcomInternship.technologies.join(", ")}.`,
+        fr: `Technologies : ${dotcomInternship.technologies.join(", ")}.`,
+      },
     ],
   },
   {
-    title: "Bachelor's Degree — Computer Science",
-    companyName: "ISITCOM, University of Sousse",
+    title: {
+      en: "Bachelor's Degree — Computer Science",
+      fr: "Licence en informatique",
+    },
+    companyName: {
+      en: "ISITCOM, University of Sousse",
+      fr: "ISITCOM, Université de Sousse",
+    },
     icon: creator,
     iconBg: "#383E56",
-    date: "Sep 2024 - Present",
+    date: { en: "Sep 2024 - Present", fr: "sept. 2024 - aujourd'hui" },
     points: [
-      "2nd year (2025–2026): 16.91/20 — distinction Very Good.",
-      "1st year (2024–2025): 16.16/20 — distinction Very Good.",
-      "Final-year project: 3D reconstruction of fruit trees and automatic computation of canopy volume.",
-      "Certified: NVIDIA DLI — Fundamentals of Deep Learning.",
+      {
+        en: "2nd year (2025–2026): 16.91/20 — distinction Very Good.",
+        fr: "2e année (2025–2026) : 16,91/20 — mention Très Bien.",
+      },
+      {
+        en: "1st year (2024–2025): 16.16/20 — distinction Very Good.",
+        fr: "1re année (2024–2025) : 16,16/20 — mention Très Bien.",
+      },
+      {
+        en: "Final-year project: 3D reconstruction of fruit trees and automatic computation of canopy volume.",
+        fr: "Projet de fin d'études : reconstruction 3D d'arbres fruitiers et calcul automatique du volume de la canopée.",
+      },
+      {
+        en: "Certified: NVIDIA DLI — Fundamentals of Deep Learning.",
+        fr: "Certification : NVIDIA DLI — Fundamentals of Deep Learning.",
+      },
     ],
   },
 ];
@@ -191,9 +246,14 @@ const testimonials: TTestimonial[] = [];
 
 const projects: TProject[] = [
   {
-    name: "Quality & Research Platform",
-    description:
-      "Web platform for managing quality and research information, delivered by a 5-member team I led as Scrum Master.",
+    name: {
+      en: "Quality & Research Platform",
+      fr: "Plateforme Qualité & Recherche",
+    },
+    description: {
+      en: "Web platform for managing quality and research information, delivered by a 5-member team I led as Scrum Master.",
+      fr: "Plateforme web de gestion des informations qualité et recherche, livrée par une équipe de 5 personnes que j'ai dirigée en tant que Scrum Master.",
+    },
     tags: [
       { name: "nextjs", color: "blue-text-gradient" },
       { name: "typescript", color: "green-text-gradient" },
@@ -201,11 +261,23 @@ const projects: TProject[] = [
     ],
     image: repoPreview("Quality-Research"),
     sourceCodeLink: repoLink("Quality-Research"),
+    screenshots: [
+      shot(
+        "quality-research/signup.jpg",
+        { en: "Sign-up page", fr: "Page d'inscription" },
+        {
+          en: "Quality & Research sign-up form, step 1 of 2, under a navigation bar",
+          fr: "Formulaire d'inscription de Quality & Research, étape 1 sur 2, sous une barre de navigation",
+        }
+      ),
+    ],
   },
   {
     name: "Smart Bin Tracker",
-    description:
-      "Smart municipal waste-management system: AI waste classification, simulated IoT fill-level sensors and live bin status on Google Maps (AGEOS Hackathon).",
+    description: {
+      en: "Smart municipal waste-management system: AI waste classification, simulated IoT fill-level sensors and live bin status on Google Maps (AGEOS Hackathon).",
+      fr: "Système intelligent de gestion des déchets municipaux : tri des déchets par IA, capteurs IoT de remplissage simulés et état des poubelles en direct sur Google Maps (Hackathon AGEOS).",
+    },
     tags: [
       { name: "ai", color: "blue-text-gradient" },
       { name: "iot", color: "green-text-gradient" },
@@ -215,9 +287,14 @@ const projects: TProject[] = [
     sourceCodeLink: repoLink("Projet-hakthon-SBin"),
   },
   {
-    name: "Face & Emotion Recognition",
-    description:
-      "Java desktop application for face recognition and basic emotion detection, using Haar Cascade classifiers for face and smile detection, with a Swing GUI.",
+    name: {
+      en: "Face & Emotion Recognition",
+      fr: "Reconnaissance faciale & émotions",
+    },
+    description: {
+      en: "Java desktop application for face recognition and basic emotion detection, using Haar Cascade classifiers for face and smile detection, with a Swing GUI.",
+      fr: "Application de bureau Java de reconnaissance faciale et de détection d'émotions simples, avec des classifieurs Haar Cascade pour détecter le visage et le sourire, et une interface Swing.",
+    },
     tags: [
       { name: "java", color: "blue-text-gradient" },
       { name: "opencv", color: "green-text-gradient" },
@@ -225,10 +302,26 @@ const projects: TProject[] = [
     ],
     image: repoPreview("Face-Smile_Detector"),
     sourceCodeLink: repoLink("Face-Smile_Detector"),
+    screenshots: [
+      shot(
+        "face-recognition/camera-maher.jpg",
+        {
+          en: "Live recognition from the camera",
+          fr: "Reconnaissance en direct depuis la caméra",
+        },
+        {
+          en: 'Camera window: Maher\'s face in a green box labelled "Maher – Neutre (45.0)"',
+          fr: "Fenêtre caméra : le visage de Maher dans un cadre vert, avec l'étiquette « Maher – Neutre (45.0) »",
+        }
+      ),
+    ],
   },
   {
-    name: "The History of Tunisia",
-    description: `Interactive website on Tunisia's history and culture with 3D elements, built during my internship at ${dotcomInternship.company}.`,
+    name: { en: "The History of Tunisia", fr: "L'histoire de la Tunisie" },
+    description: {
+      en: `Interactive website on Tunisia's history and culture with 3D elements, built during my internship at ${dotcomInternship.company}.`,
+      fr: `Site interactif sur l'histoire et la culture de la Tunisie, avec des éléments 3D, réalisé pendant mon stage chez ${dotcomInternship.company}.`,
+    },
     tags: [
       { name: "threejs", color: "blue-text-gradient" },
       { name: "javascript", color: "green-text-gradient" },
@@ -239,8 +332,10 @@ const projects: TProject[] = [
   },
   {
     name: "MedecineChecker",
-    description:
-      "Next.js web application for looking up and checking medicines.",
+    description: {
+      en: "Next.js web application for looking up and checking medicines.",
+      fr: "Application web Next.js pour rechercher et vérifier des médicaments.",
+    },
     tags: [
       { name: "nextjs", color: "blue-text-gradient" },
       { name: "typescript", color: "green-text-gradient" },
@@ -250,9 +345,39 @@ const projects: TProject[] = [
     sourceCodeLink: repoLink("MedecineChecker"),
   },
   {
-    name: "n8n AI Automation",
-    description:
-      "Workflow automation with n8n: automatic e-mails and a Telegram AI assistant with speech-to-text.",
+    // Screenshot: public/projects/anmps-chatbot/. Description from the résumés.
+    name: "ANMPS Chatbot",
+    description: {
+      en: "RAG-based AI chatbot that answers users' questions from indexed documents, shown here on a demo page for the ANMPS.",
+      fr: "Chatbot IA basé sur le RAG, qui répond aux questions des utilisateurs à partir de documents indexés, présenté ici sur une page de démonstration pour l'ANMPS.",
+    },
+    tags: [
+      { name: "fastapi", color: "blue-text-gradient" },
+      { name: "langchain", color: "green-text-gradient" },
+      { name: "pinecone", color: "pink-text-gradient" },
+    ],
+    image: "",
+    screenshots: [
+      shot(
+        "anmps-chatbot/web-demo.jpg",
+        {
+          en: "Demo page with the chatbot open",
+          fr: "Page de démonstration avec le chatbot ouvert",
+        },
+        {
+          en: 'ANMPS demo page with the "ANMPS Assistant" chat window answering "what is anmps"',
+          fr: "Page de démonstration ANMPS avec la fenêtre « ANMPS Assistant » qui répond à « what is anmps »",
+        },
+        "right center"
+      ),
+    ],
+  },
+  {
+    name: { en: "n8n AI Automation", fr: "Automatisation IA avec n8n" },
+    description: {
+      en: "Workflow automation with n8n: automatic e-mails and a Telegram AI assistant with speech-to-text.",
+      fr: "Automatisation de workflows avec n8n : e-mails automatiques et assistant IA sur Telegram avec reconnaissance vocale.",
+    },
     tags: [
       { name: "n8n", color: "blue-text-gradient" },
       { name: "llm", color: "green-text-gradient" },
@@ -260,6 +385,53 @@ const projects: TProject[] = [
     ],
     image: repoPreview("Auto-E-mail-with-n8n"),
     sourceCodeLink: repoLink("Auto-E-mail-with-n8n"),
+    screenshots: [
+      shot(
+        "telegram-assistant/telegram-chat.jpg",
+        {
+          en: "The Telegram assistant answering voice and text messages",
+          fr: "L'assistant Telegram répond aux messages vocaux et écrits",
+        },
+        {
+          en: "Telegram conversation: two voice messages, then automatic replies sent with n8n in English, Arabic and French",
+          fr: "Conversation Telegram : deux messages vocaux, puis des réponses automatiques envoyées avec n8n en anglais, en arabe et en français",
+        },
+        "center top"
+      ),
+      shot(
+        "telegram-assistant/workflow-voice.jpg",
+        {
+          en: "Workflow: voice message → speech-to-text → AI agent",
+          fr: "Workflow : message vocal → transcription → agent IA",
+        },
+        {
+          en: "n8n workflow: Telegram trigger, switch, get a file, transcribe audio, AI agent with an OpenRouter chat model, send a text message",
+          fr: "Workflow n8n : déclencheur Telegram, switch, récupération du fichier, transcription audio, agent IA avec un modèle OpenRouter, envoi d'un message",
+        }
+      ),
+      shot(
+        "telegram-assistant/workflow-memory.jpg",
+        {
+          en: "Workflow: AI agent with memory and structured output",
+          fr: "Workflow : agent IA avec mémoire et sortie structurée",
+        },
+        {
+          en: "n8n workflow: Telegram trigger, AI agent with OpenRouter chat model, simple memory and structured output parser, send a text message",
+          fr: "Workflow n8n : déclencheur Telegram, agent IA avec modèle OpenRouter, mémoire simple et parseur de sortie structurée, envoi d'un message",
+        }
+      ),
+      shot(
+        "telegram-assistant/workflow-database.jpg",
+        {
+          en: "Workflow: two AI agents and database rows",
+          fr: "Workflow : deux agents IA et lignes de base de données",
+        },
+        {
+          en: "n8n workflow: Telegram trigger, get, create and update rows, JavaScript code, two AI agents with OpenRouter, send a text message",
+          fr: "Workflow n8n : déclencheur Telegram, lecture, création et mise à jour de lignes, code JavaScript, deux agents IA avec OpenRouter, envoi d'un message",
+        }
+      ),
+    ],
   },
 ];
 
