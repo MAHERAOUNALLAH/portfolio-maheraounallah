@@ -1,10 +1,3 @@
-// @ts-nocheck
-import {
-  EarthCanvas,
-  TechBallsCanvas,
-  ComputersCanvas,
-  StarsCanvas,
-} from "./canvas";
 import Hero from "./sections/Hero";
 import Navbar from "./layout/Navbar";
 import About from "./sections/About";
@@ -18,7 +11,6 @@ import Beyond from "./sections/Beyond";
 import Activities from "./sections/Activities";
 import Certifications from "./sections/Certifications";
 import Creative from "./sections/Creative";
-import CanvasLoader from "./layout/Loader";
 
 export {
   Hero,
@@ -34,9 +26,4 @@ export {
   Activities,
   Certifications,
   Creative,
-  CanvasLoader,
-  EarthCanvas,
-  TechBallsCanvas,
-  ComputersCanvas,
-  StarsCanvas,
 };

@@ -86,6 +86,9 @@ const Lightbox: React.FC<{ photo: TPhoto | null; onClose: () => void }> = ({
         <img
           src={photo.src}
           alt={t(photo.alt)}
+          width={photo.portrait ? 600 : 1200}
+          height={800}
+          decoding="async"
           className="max-h-[80vh] w-auto max-w-full rounded-[16px] object-contain shadow-[0_24px_80px_-24px_rgba(145,94,255,0.65)]"
         />
         <p className="text-white-100 mt-4 text-center text-[15px]">

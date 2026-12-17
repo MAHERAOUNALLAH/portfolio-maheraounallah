@@ -100,7 +100,7 @@ const DocumentCard: React.FC<{ doc: TDocument; index: number }> = ({
             <a
               href={doc.url}
               download={doc.downloadName}
-              className={`${buttonBase} bg-[#915EFF] text-white hover:bg-[#804dee]`}
+              className={`${buttonBase} bg-[#7D45E8] text-white hover:bg-[#804dee]`}
             >
               {t(ui.download)}
             </a>

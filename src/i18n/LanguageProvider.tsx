@@ -21,6 +21,22 @@ const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // Keep the server HTML and the first browser render identical, then apply saved preferences.
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      const preferred: Lang =
+        saved === "en" || saved === "fr"
+          ? saved
+          : window.navigator.language?.toLowerCase().startsWith("fr")
+            ? "fr"
+            : "en";
+      setLangState(preferred);
+    } catch {
+      /* private mode: keep the French server-rendered default */
+    }
+  }, []);
+
   const value = useMemo(
     () => ({ lang, setLang, t: (text: Text) => tr(text, lang) }),
     [lang, setLang]

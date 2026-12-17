@@ -91,7 +91,7 @@ export const config: TConfig = {
       and the automatic computation of canopy volume. Through two internships
       (Devoteam Tunisia, ${dotcomInternship.company}) and several projects, I've built RAG-powered
       assistants with Python, LLMs and PostgreSQL, as well as React, Next.js and
-      Three.js web experiences. I speak Arabic, French and English.`,
+      Three.js web experiences.      As a software developer in Tunisia and a React developer, I am building my AI engineering profile through hands-on projects. I speak Arabic, French and English.`,
         fr: `Je suis en troisième année de licence d'informatique à l'ISITCOM
       (Université de Sousse), avec la mention « Très Bien » lors des deux années
       validées. Je travaille sur l'intelligence artificielle appliquée et la
@@ -100,6 +100,7 @@ export const config: TConfig = {
       la canopée. À travers deux stages (Devoteam Tunisia, ${dotcomInternship.company}) et plusieurs
       projets, j'ai conçu des assistants basés sur le RAG avec Python, des LLM et
       PostgreSQL, ainsi que des expériences web en React, Next.js et Three.js.
+      Développeur logiciel en Tunisie et développeur React, je construis mon parcours d'ingénieur IA avec des projets concrets.
       Je parle arabe, français et anglais.`,
       },
     },

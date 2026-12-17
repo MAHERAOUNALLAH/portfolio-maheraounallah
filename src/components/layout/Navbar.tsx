@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { styles } from "../../constants/styles";
 import { navLinks, GITHUB_URL } from "../../constants";
@@ -28,7 +27,7 @@ const LanguageSwitch = () => {
           onClick={() => setLang(code)}
           className={`rounded-full px-2.5 py-1 uppercase transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] ${
             lang === code
-              ? "bg-[#915EFF] text-white"
+              ? "bg-[#7D45E8] text-white"
               : "text-secondary hover:text-white"
           }`}
         >
@@ -84,6 +83,7 @@ const Navbar = () => {
 
   return (
     <nav
+      aria-label="Navigation principale"
       className={`${
         styles.paddingX
       } fixed top-0 z-20 flex w-full items-center py-5 ${
@@ -91,18 +91,18 @@ const Navbar = () => {
       }`}
     >
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
-        <Link
-          to="/"
+        <a
+          href="#top"
           className="flex items-center gap-2"
           onClick={() => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="" className="h-9 w-9 object-contain" />
+          <img src={logo} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
           <p className="flex cursor-pointer whitespace-nowrap text-[18px] font-bold text-white">
             {config.html.title}
           </p>
-        </Link>
+        </a>
 
         <ul className="hidden list-none flex-row items-center gap-3 xl:flex min-[1420px]:gap-5">
           {navLinks.map((nav) => (
@@ -150,6 +150,8 @@ const Navbar = () => {
             <img
               src={toggle ? close : menu}
               alt=""
+              width={28}
+              height={28}
               className="h-[28px] w-[28px] object-contain"
             />
           </button>

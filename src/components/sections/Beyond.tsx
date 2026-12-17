@@ -145,7 +145,7 @@ const Beyond = () => {
               onClick={() => setSelectedId(interest.id)}
               className={`rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816] ${
                 active
-                  ? "bg-[#915EFF] text-white shadow-[0_8px_30px_-8px_rgba(145,94,255,0.8)]"
+                  ? "bg-[#7D45E8] text-white shadow-[0_8px_30px_-8px_rgba(145,94,255,0.8)]"
                   : "bg-tertiary text-secondary hover:text-white"
               }`}
             >
@@ -162,7 +162,8 @@ const Beyond = () => {
         id={`interest-panel-${selected.id}`}
         aria-labelledby={`interest-tab-${selected.id}`}
         tabIndex={0}
-        initial={{ opacity: 0 }}
+        // Keep this text visible in the static HTML before the client hydrates.
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.25 }}
         className="mt-10 rounded-[20px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-4 focus-visible:ring-offset-[#050816]"

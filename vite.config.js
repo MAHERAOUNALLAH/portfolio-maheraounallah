@@ -25,6 +25,39 @@ const listFiles = (dir) => {
 };
 const listPublicFiles = () => CHECKED_DIRS.flatMap(listFiles);
 
+const DEFAULT_SITE_URL =
+  "https://portfolio-maheraounallah-4pbm3lkel-maheraounallahs-projects.vercel.app";
+
+/** Keeps canonical/social URLs and the generated crawl files on one site origin. */
+const seoAssets = () => {
+  let siteUrl = DEFAULT_SITE_URL;
+
+  return {
+    name: "portfolio-seo-assets",
+    configResolved(config) {
+      const env = loadEnv(config.mode, process.cwd(), "VITE_");
+      siteUrl = (env.VITE_SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL)
+        .trim()
+        .replace(/\/+$/, "");
+    },
+    transformIndexHtml(html) {
+      return html.replaceAll("__SITE_URL__", siteUrl);
+    },
+    generateBundle() {
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc></url>\n</urlset>\n`,
+      });
+      this.emitFile({
+        type: "asset",
+        fileName: "robots.txt",
+        source: `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${siteUrl}/sitemap.xml\n`,
+      });
+    },
+  };
+};
+
 /**
  * Local only: serves api/chat.ts (the chatbot's serverless function) at /api/chat during
  * `npm run dev` and `npm run preview`, like Vercel does in production.
@@ -96,7 +129,7 @@ const chatApiDev = () => {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), chatApiDev()],
+  plugins: [react(), chatApiDev(), seoAssets()],
   define: {
     // Lets the site hide a document or a photo card that has not been added yet.
     // Read when `npm run dev` / `npm run build` starts.

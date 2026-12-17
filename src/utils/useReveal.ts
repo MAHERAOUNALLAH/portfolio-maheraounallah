@@ -20,7 +20,9 @@ export const useReveal = () => {
 
 /** Spread on a motion element so it reveals itself when it scrolls into view. */
 export const revealOnScroll = {
-  initial: "hidden",
+  // Keep the server-rendered content visible; `whileInView` still animates
+  // the card when it enters the viewport after hydration.
+  initial: false,
   whileInView: "show",
   viewport: { once: true, amount: 0.2 },
 } as const;

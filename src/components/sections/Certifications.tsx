@@ -80,7 +80,7 @@ const CertificationCard: React.FC<{ cert: TCertification; index: number }> = ({
               href={cert.file}
               target="_blank"
               rel="noreferrer"
-              className={`${linkButton} bg-[#915EFF] text-white hover:bg-[#804dee]`}
+              className={`${linkButton} bg-[#7D45E8] text-white hover:bg-[#804dee]`}
             >
               {t(ui.viewCertificate)}
               <span className="sr-only"> {t(ui.opensInNewTab)}</span>

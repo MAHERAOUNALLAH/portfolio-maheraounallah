@@ -33,7 +33,13 @@ const ServiceCard: React.FC<IServiceCard> = ({ index, title, icon }) => {
           className="green-pink-gradient shadow-card w-full rounded-[20px] p-[1px]"
         >
           <div className="bg-tertiary flex min-h-[280px] flex-col items-center justify-evenly rounded-[20px] px-12 py-5">
-            <img src={icon} alt="" className="h-16 w-16 object-contain" />
+            <img
+              src={icon}
+              alt=""
+              width={64}
+              height={64}
+              className="h-16 w-16 object-contain"
+            />
 
             <h3 className="text-center text-[20px] font-bold text-white">
               {t(title)}
@@ -77,7 +83,7 @@ const About = () => {
           {/* plain anchor: scrolls to the card, the video only loads when played there */}
           <a
             href={`#${videoCv.id}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#915EFF] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_-8px_rgba(145,94,255,0.8)] transition-colors hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#7D45E8] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_8px_30px_-8px_rgba(145,94,255,0.8)] transition-colors hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]"
           >
             <PlayIcon />
             {t(ui.watchVideoCv)}

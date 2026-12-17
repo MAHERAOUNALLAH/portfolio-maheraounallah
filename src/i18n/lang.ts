@@ -26,18 +26,8 @@ export const allVersions = (text: Text): string[] =>
 
 export const STORAGE_KEY = "lang";
 
-/** Saved choice, otherwise the browser language (French → fr, anything else → en). */
-export const initialLang = (): Lang => {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "fr") return saved;
-  } catch {
-    /* private mode: no storage */
-  }
-  return window.navigator.language?.toLowerCase().startsWith("fr")
-    ? "fr"
-    : "en";
-};
+/** A deterministic server/client initial language; browser preference is read after hydration. */
+export const initialLang = (): Lang => "fr";
 
 type TLangContext = {
   lang: Lang;

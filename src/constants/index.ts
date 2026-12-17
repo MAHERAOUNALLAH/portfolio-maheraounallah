@@ -263,7 +263,7 @@ const projects: TProject[] = [
     sourceCodeLink: repoLink("Quality-Research"),
     screenshots: [
       shot(
-        "quality-research/signup.jpg",
+        "quality-research/signup.webp",
         { en: "Sign-up page", fr: "Page d'inscription" },
         {
           en: "Quality & Research sign-up form, step 1 of 2, under a navigation bar",
@@ -304,7 +304,7 @@ const projects: TProject[] = [
     sourceCodeLink: repoLink("Face-Smile_Detector"),
     screenshots: [
       shot(
-        "face-recognition/camera-maher.jpg",
+        "face-recognition/camera-maher.webp",
         {
           en: "Live recognition from the camera",
           fr: "Reconnaissance en direct depuis la caméra",
@@ -359,7 +359,7 @@ const projects: TProject[] = [
     image: "",
     screenshots: [
       shot(
-        "anmps-chatbot/web-demo.jpg",
+        "anmps-chatbot/web-demo.webp",
         {
           en: "Demo page with the chatbot open",
           fr: "Page de démonstration avec le chatbot ouvert",
@@ -387,7 +387,7 @@ const projects: TProject[] = [
     sourceCodeLink: repoLink("Auto-E-mail-with-n8n"),
     screenshots: [
       shot(
-        "telegram-assistant/telegram-chat.jpg",
+        "telegram-assistant/telegram-chat.webp",
         {
           en: "The Telegram assistant answering voice and text messages",
           fr: "L'assistant Telegram répond aux messages vocaux et écrits",
@@ -399,7 +399,7 @@ const projects: TProject[] = [
         "center top"
       ),
       shot(
-        "telegram-assistant/workflow-voice.jpg",
+        "telegram-assistant/workflow-voice.webp",
         {
           en: "Workflow: voice message → speech-to-text → AI agent",
           fr: "Workflow : message vocal → transcription → agent IA",
@@ -410,7 +410,7 @@ const projects: TProject[] = [
         }
       ),
       shot(
-        "telegram-assistant/workflow-memory.jpg",
+        "telegram-assistant/workflow-memory.webp",
         {
           en: "Workflow: AI agent with memory and structured output",
           fr: "Workflow : agent IA avec mémoire et sortie structurée",
@@ -421,7 +421,7 @@ const projects: TProject[] = [
         }
       ),
       shot(
-        "telegram-assistant/workflow-database.jpg",
+        "telegram-assistant/workflow-database.webp",
         {
           en: "Workflow: two AI agents and database rows",
           fr: "Workflow : deux agents IA et lignes de base de données",

@@ -68,6 +68,8 @@ const ProjectCard: React.FC<
                 alt={t(name)}
                 loading="lazy"
                 decoding="async"
+                width={600}
+                height={460}
                 className="h-full w-full rounded-2xl object-cover"
               />
             )}

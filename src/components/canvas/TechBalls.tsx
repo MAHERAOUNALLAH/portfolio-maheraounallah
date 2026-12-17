@@ -234,6 +234,10 @@ const TechBallsCanvas: React.FC<{ technologies: TTechnology[] }> = ({
               <img
                 src={technology.icon}
                 alt=""
+                width={112}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full rounded-full bg-[#fff8eb] object-contain p-6"
               />
             )}

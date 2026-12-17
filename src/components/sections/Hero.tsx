@@ -1,19 +1,17 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../../constants/styles";
 import { config } from "../../constants/config";
 import AvatarTurntable from "../atoms/AvatarTurntable";
-import { ComputersCanvas } from "../canvas";
 import { useInView } from "../../utils/useInView";
 import { ui, useLang } from "../../i18n/lang";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
+const ComputersCanvas = lazy(() => import("../canvas/Computers"));
 
 const useIsDesktop = () => {
-  const [isDesktop, setIsDesktop] = useState(
-    () => window.matchMedia(DESKTOP_QUERY).matches
-  );
+  const [isDesktop, setIsDesktop] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia(DESKTOP_QUERY);
     const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
@@ -76,7 +74,11 @@ const PcStage: React.FC<{
             : "pointer-events-none"
         }`}
       >
-        {show && <ComputersCanvas draggable={draggable} />}
+        {show && (
+          <Suspense fallback={null}>
+            <ComputersCanvas draggable={draggable} />
+          </Suspense>
+        )}
       </div>
 
       {/* hint, like the avatar's: hidden after the first drag */}
@@ -122,6 +124,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
+      id="top"
       className="relative mx-auto w-full md:h-screen md:min-h-[640px]"
     >
       <div

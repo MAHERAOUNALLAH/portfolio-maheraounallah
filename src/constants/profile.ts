@@ -242,7 +242,7 @@ const documents: TDocument[] = [
     },
     kind: "video",
     url: publicFile("docs/cv-video.mp4"),
-    poster: publicFile("docs/cv-video-poster.jpg"),
+    poster: publicFile("docs/cv-video-poster.webp"),
     downloadName: `CV-video-${profile.firstName}-${profile.lastName}.mp4`,
   },
   {
@@ -298,7 +298,7 @@ const interests: TInterest[] = [
     },
     photos: [
       {
-        src: publicFile("photos/enfance.jpg"),
+        src: publicFile("photos/enfance.webp"),
         alt: {
           en: `${profile.firstName} as a child, riding a donkey in a field with olive trees`,
           fr: `${profile.firstName} enfant, sur un âne dans un champ d'oliviers`,
@@ -310,7 +310,7 @@ const interests: TInterest[] = [
         position: "center top",
       },
       {
-        src: publicFile("photos/ferme.jpg"),
+        src: publicFile("photos/ferme.webp"),
         alt: {
           en: `${profile.firstName} riding a horse along a path lined with prickly pear cacti`,
           fr: `${profile.firstName} à cheval sur un chemin bordé de figuiers de Barbarie`,
@@ -332,7 +332,7 @@ const interests: TInterest[] = [
     },
     photos: [
       {
-        src: publicFile("photos/voyage.jpg"),
+        src: publicFile("photos/voyage.webp"),
         alt: {
           en: `${profile.firstName} taking a selfie in the cockpit of an airliner`,
           fr: `${profile.firstName} en selfie dans le cockpit d'un avion de ligne`,
@@ -353,7 +353,7 @@ const interests: TInterest[] = [
     videos: [
       {
         src: publicFile("videos/football.mp4"),
-        poster: publicFile("videos/football-poster.jpg"),
+        poster: publicFile("videos/football-poster.webp"),
         caption: {
           en: "Ball skills on the pitch",
           fr: "Gestes techniques sur le terrain",
@@ -373,7 +373,7 @@ const interests: TInterest[] = [
     },
     photos: [
       {
-        src: publicFile("photos/gaming-desk.jpg"),
+        src: publicFile("photos/gaming-desk.webp"),
         alt: {
           en: "Desk with a curved monitor showing a board game seen from above, a purple-lit keyboard and a mouse",
           fr: "Bureau avec un écran incurvé affichant un jeu de plateau vu de dessus, un clavier éclairé en violet et une souris",
@@ -382,7 +382,7 @@ const interests: TInterest[] = [
         portrait: true,
       },
       {
-        src: publicFile("photos/gaming-setup.jpg"),
+        src: publicFile("photos/gaming-setup.webp"),
         alt: {
           en: "Gaming desk at night: a curved monitor showing a Bayern vs PSG football match screen, a backlit keyboard, two controllers and a laptop",
           fr: "Bureau gaming de nuit : un écran incurvé affichant un match de football Bayern – PSG, un clavier rétroéclairé, deux manettes et un PC portable",
@@ -394,7 +394,7 @@ const interests: TInterest[] = [
         portrait: true,
       },
       {
-        src: publicFile("photos/study-desk.jpg"),
+        src: publicFile("photos/study-desk.webp"),
         alt: {
           en: "Desk with two screens showing C code, a laptop, handwritten notes and a pen",
           fr: "Bureau avec deux écrans affichant du code C, un PC portable, des notes manuscrites et un stylo",
@@ -417,7 +417,7 @@ const interests: TInterest[] = [
     },
     photos: [
       {
-        src: publicFile("photos/piano.jpg"),
+        src: publicFile("photos/piano.webp"),
         alt: {
           en: `${profile.firstName} playing an upright piano, wearing a red hoodie and a puffer jacket`,
           fr: `${profile.firstName} joue sur un piano droit, en sweat rouge et doudoune`,
@@ -426,7 +426,7 @@ const interests: TInterest[] = [
         portrait: true,
       },
       {
-        src: publicFile("photos/drums.jpg"),
+        src: publicFile("photos/drums.webp"),
         alt: {
           en: "A blue drum kit with toms, a snare and cymbals, seen from above",
           fr: "Une batterie bleue avec toms, caisse claire et cymbales, vue de dessus",
@@ -445,7 +445,7 @@ const interests: TInterest[] = [
     },
     photos: [
       {
-        src: publicFile("photos/photography/behind-the-camera.jpg"),
+        src: publicFile("photos/photography/behind-the-camera.webp"),
         alt: {
           en: `${profile.firstName} holding a camera at eye level, ready to shoot`,
           fr: `${profile.firstName} tient un appareil photo à hauteur des yeux, prêt à déclencher`,
@@ -454,7 +454,7 @@ const interests: TInterest[] = [
         position: "center top",
       },
       {
-        src: publicFile("photos/photography/rose.jpg"),
+        src: publicFile("photos/photography/rose.webp"),
         alt: {
           en: "An orange and yellow rose on a dark, textured background",
           fr: "Une rose orange et jaune sur un fond sombre et texturé",
@@ -462,7 +462,7 @@ const interests: TInterest[] = [
         caption: { en: "Rose", fr: "Rose" },
       },
       {
-        src: publicFile("photos/photography/sunset.jpg"),
+        src: publicFile("photos/photography/sunset.webp"),
         alt: {
           en: "Sunset over a mountain, framed by the silhouettes of trees",
           fr: "Coucher de soleil sur une montagne, encadré par des silhouettes d'arbres",
@@ -473,7 +473,7 @@ const interests: TInterest[] = [
         },
       },
       {
-        src: publicFile("photos/photography/ruins.jpg"),
+        src: publicFile("photos/photography/ruins.webp"),
         alt: {
           en: "Ancient stone ruins with columns and arches, a minaret in the background",
           fr: "Ruines antiques en pierre avec colonnes et arcs, un minaret en arrière-plan",
@@ -481,7 +481,7 @@ const interests: TInterest[] = [
         caption: { en: "Ancient ruins", fr: "Ruines antiques" },
       },
       {
-        src: publicFile("photos/photography/piano-keys.jpg"),
+        src: publicFile("photos/photography/piano-keys.webp"),
         alt: {
           en: "Close-up of worn keys on an old piano",
           fr: "Gros plan sur les touches usées d'un vieux piano",
@@ -549,7 +549,7 @@ const activities: TActivity[] = [
     ],
     photos: [
       {
-        src: publicFile("activities/nuit-info/memoria-title.jpg"),
+        src: publicFile("activities/nuit-info/memoria-title.webp"),
         alt: {
           en: "MEMORIA title screen: a golden title in a classical museum hall, with a Nuit de l'Info 2026 poster",
           fr: "Écran titre de MEMORIA : titre doré dans un hall de musée classique, avec une affiche Nuit de l'Info 2026",
@@ -557,7 +557,7 @@ const activities: TActivity[] = [
         caption: { en: "Title screen", fr: "Écran titre" },
       },
       {
-        src: publicFile("activities/nuit-info/memoria-hall.jpg"),
+        src: publicFile("activities/nuit-info/memoria-hall.webp"),
         alt: {
           en: "The museum hall in MEMORIA, with doors leading to the four eras",
           fr: "Le hall du musée dans MEMORIA, avec les portes vers les quatre époques",
@@ -572,7 +572,7 @@ const activities: TActivity[] = [
       en: "AGEOS Hackathon (5th edition)",
       fr: "Hackathon AGEOS (5e édition)",
     },
-    // Dates et lieu : certificat de participation (public/activities/ageos/certificate.jpg).
+    // Dates et lieu : certificat de participation (public/activities/ageos/certificate.webp).
     date: { en: "Oct 4–5, 2025", fr: "4–5 oct. 2025" },
     role: {
       en: "Team lead, 5 members",
@@ -589,7 +589,7 @@ const activities: TActivity[] = [
     ],
     photos: [
       {
-        src: publicFile("photos/hackathon.jpg"),
+        src: publicFile("photos/hackathon.webp"),
         alt: {
           en: `${profile.firstName} posing with teammates in front of the AGEOS Hackathon sponsor wall`,
           fr: `${profile.firstName} et son équipe devant le mur des partenaires du Hackathon AGEOS`,
@@ -597,7 +597,7 @@ const activities: TActivity[] = [
         caption: { en: "The team", fr: "L'équipe" },
       },
       {
-        src: publicFile("photos/pitch.jpg"),
+        src: publicFile("photos/pitch.webp"),
         alt: {
           en: `${profile.firstName} holding a microphone and pitching the team's project in front of a slide, with teammates standing nearby`,
           fr: `${profile.firstName}, micro en main, présente le projet de l'équipe devant une diapositive, avec les coéquipiers à côté`,
@@ -611,7 +611,7 @@ const activities: TActivity[] = [
     links: [
       {
         label: ui.viewCertificate,
-        url: publicFile("activities/ageos/certificate.jpg"),
+        url: publicFile("activities/ageos/certificate.webp"),
       },
     ],
   },
@@ -635,7 +635,7 @@ const activities: TActivity[] = [
     ],
     photos: [
       {
-        src: publicFile("photos/kali-laptop.jpg"),
+        src: publicFile("photos/kali-laptop.webp"),
         alt: {
           en: "Laptop at night showing the Kali Linux dragon wallpaper, with a backlit keyboard and a pink-lit mouse",
           fr: "PC portable de nuit avec le fond d'écran dragon de Kali Linux, un clavier rétroéclairé et une souris éclairée en rose",
@@ -693,7 +693,7 @@ const certifications: TCertification[] = [
     title: "Data Manipulation with pandas",
     issuer: "DataCamp",
     date: { en: "Nov 11, 2025", fr: "11 nov. 2025" },
-    file: certificate("datacamp-data-manipulation-with-pandas.jpg"),
+    file: certificate("datacamp-data-manipulation-with-pandas.webp"),
   },
   {
     id: "datacamp-shell",
@@ -745,7 +745,7 @@ const certifications: TCertification[] = [
     },
     issuer: "EPI Educational Group",
     date: { en: "Nov 15, 2026", fr: "15 nov. 2026" },
-    file: certificate("epi-vr-workshop-appreciation.jpg"),
+    file: certificate("epi-vr-workshop-appreciation.webp"),
   },
 ];
 
@@ -777,7 +777,7 @@ const creativePhoto = (
   caption: L,
   alt: L
 ): TPhoto => ({
-  src: publicFile(`creative/${folder}/${name}.jpg`),
+  src: publicFile(`creative/${folder}/${name}.webp`),
   caption,
   alt,
 });
@@ -801,7 +801,7 @@ const creativeWorks: TCreativeWork[] = [
     videos: [
       {
         src: publicFile("creative/genai-medfilm/genai-medfilm.mp4"),
-        poster: publicFile("creative/genai-medfilm/poster.jpg"),
+        poster: publicFile("creative/genai-medfilm/poster.webp"),
         caption: {
           en: "The film (1 min 42 s). Message: buy your medicine only through official supply chains.",
           fr: "Le film (1 min 42 s). Message : achetez vos médicaments uniquement dans les circuits officiels.",

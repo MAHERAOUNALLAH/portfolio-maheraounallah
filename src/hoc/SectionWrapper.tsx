@@ -14,7 +14,7 @@ const SectionWrapper = (
   function HOC() {
     return (
       <motion.section
-        initial="hidden"
+        initial={false}
         whileInView="show"
         // "some" + marge : déclenche même pour les sections plus hautes que l'écran (mobile)
         viewport={{ once: true, amount: "some", margin: "0px 0px -15% 0px" }}

@@ -344,7 +344,7 @@ const ChatWidget = () => {
         aria-label={t(open ? text.close : text.open)}
         aria-expanded={open}
         aria-controls="chat-panel"
-        className={`fixed bottom-5 right-5 z-40 h-14 w-14 items-center justify-center rounded-full bg-[#915EFF] text-white shadow-[0_8px_30px_-6px_rgba(145,94,255,0.9)] transition-transform hover:scale-105 hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#915EFF] sm:bottom-6 sm:right-6 ${
+        className={`fixed bottom-5 right-5 z-40 h-14 w-14 items-center justify-center rounded-full bg-[#7D45E8] text-white shadow-[0_8px_30px_-6px_rgba(145,94,255,0.9)] transition-transform hover:scale-105 hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#915EFF] sm:bottom-6 sm:right-6 ${
           open ? "hidden sm:flex" : "flex"
         }`}
       >
@@ -364,7 +364,7 @@ const ChatWidget = () => {
           <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#915EFF] text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#7D45E8] text-white"
             >
               <ChatIcon />
             </span>
@@ -407,7 +407,7 @@ const ChatWidget = () => {
                     key={q}
                     type="button"
                     onClick={() => void send(q)}
-                    className="rounded-full border border-[#915EFF]/60 px-4 py-2 text-left text-[13px] font-medium text-[#dfd9ff] transition-colors hover:bg-[#915EFF] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
+                    className="rounded-full border border-[#915EFF]/60 px-4 py-2 text-left text-[13px] font-medium text-[#dfd9ff] transition-colors hover:bg-[#7D45E8] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
                   >
                     {q}
                   </button>
@@ -419,7 +419,7 @@ const ChatWidget = () => {
               m.role === "user" ? (
                 <div
                   key={m.id}
-                  className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-md bg-[#915EFF] px-4 py-3 text-[14px] leading-[22px] text-white"
+                  className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-tr-md bg-[#7D45E8] px-4 py-3 text-[14px] leading-[22px] text-white"
                 >
                   {m.content}
                 </div>
@@ -499,7 +499,7 @@ const ChatWidget = () => {
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label={t(text.send)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#915EFF] text-white transition-colors hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7D45E8] text-white transition-colors hover:bg-[#804dee] focus:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <SendIcon />
               </button>

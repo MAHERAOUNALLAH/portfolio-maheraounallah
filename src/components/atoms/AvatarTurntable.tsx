@@ -295,6 +295,7 @@ const AvatarTurntable: React.FC<{ className?: string }> = ({
           alt=""
           width={avatar360.frameWidth}
           height={avatar360.frameHeight}
+          decoding="async"
           draggable={false}
           className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
             ready ? "opacity-0" : "opacity-100"

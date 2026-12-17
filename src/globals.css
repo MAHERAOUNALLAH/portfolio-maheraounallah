@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -11,6 +9,49 @@
   font-family: "Poppins", sans-serif;
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-180%);
+  border-radius: 0.75rem;
+  background: #915eff;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.noscript-content {
+  max-width: 48rem;
+  margin: 8rem auto 2rem;
+  padding: 0 1.5rem;
+  color: #dfd9ff;
+  font-family: system-ui, sans-serif;
+}
+
+.noscript-content h1 {
+  margin-bottom: 1rem;
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+}
+
+.noscript-content p {
+  margin-top: 0.75rem;
+  line-height: 1.7;
+}
+
+.noscript-content a {
+  color: #c7b2ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @media (prefers-reduced-motion: reduce) {
